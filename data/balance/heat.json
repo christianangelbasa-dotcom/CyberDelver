@@ -1,0 +1,16 @@
+{
+  "passiveHeatPer100Aut": 1,
+  "thresholds": [
+    { "id": "patrol_ping", "minHeat": 200, "effectId": "spawn_patrol_drone" },
+    { "id": "elite_response", "minHeat": 500, "effectId": "spawn_elite_squad" },
+    { "id": "lockdown", "minHeat": 800, "effectId": "floor_lockdown_alarm" }
+  ],
+  "actionHeat": {
+    "move": 0,
+    "wait": 0,
+    "attack_melee": 5,
+    "fire_gun": 25,
+    "hack_fail": 40,
+    "break_door": 30
+  }
+}

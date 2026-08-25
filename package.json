@@ -1,0 +1,14 @@
+{
+  "name": "cyberdelver",
+  "version": "0.0.1",
+  "private": true,
+  "description": "ASCII cyberpunk roguelike — architect stubs",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
