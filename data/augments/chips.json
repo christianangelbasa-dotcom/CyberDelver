@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "street_reflex_chip",
+      "name": "Street Reflex Chip",
+      "unknownName": "Uncalibrated Combat Chip",
+      "appearancePool": "chip_combat",
+      "glyph": "+",
+      "color": "neon_cyan",
+      "slot": "combat",
+      "tags": ["combat", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 4 },
+        { "factionId": "purist", "onInstall": -6 }
+      ],
+      "corruptionCost": 6,
+      "minAugmentHandling": 0,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 4, "weight": 120, "branches": ["undercity"] },
+      "description": "A pawnshop reflex wafer. Makes your hands arrive before the rest of you. The jitter never quite leaves.",
+      "passives": [
+        { "kind": "stat_mod", "stat": "finesse", "amount": 2 },
+        { "kind": "skill_mod", "skill": "evasion", "amount": 1 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "greymarket_heart_pump",
+      "name": "Grey-Market Heart Pump",
+      "unknownName": "Tick-Tock Pump ROM",
+      "appearancePool": "chip_cardiovascular",
+      "glyph": "+",
+      "color": "blood",
+      "slot": "cardiovascular",
+      "tags": ["augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 5 },
+        { "factionId": "purist", "onInstall": -8 }
+      ],
+      "corruptionCost": 8,
+      "minAugmentHandling": 0,
+      "incompatibleWith": ["chrome_heart"],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 5, "weight": 110, "branches": ["undercity", "black_clinic"] },
+      "description": "A used pump with someone else's name still laser-etched on the housing. It beats. That is the sales pitch.",
+      "passives": [
+        { "kind": "hp_max_mod", "amount": 8 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "kevlar_dermal_weave",
+      "name": "Kevlar Dermal Weave",
+      "unknownName": "Peeling Weave Wafer",
+      "appearancePool": "chip_dermal",
+      "glyph": "+",
+      "color": "chrome",
+      "slot": "dermal",
+      "tags": ["augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 3 },
+        { "factionId": "purist", "onInstall": -5 }
+      ],
+      "corruptionCost": 5,
+      "minAugmentHandling": 0,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 4, "weight": 125, "branches": ["undercity"] },
+      "description": "Mesh under the skin, stitched in a bathroom with better lighting than most clinics. Stops knives. Itches forever.",
+      "passives": [
+        { "kind": "armor_mod", "amount": 2 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "pawnshop_optic",
+      "name": "Pawnshop Optic",
+      "unknownName": "Cloudy Lens Wafer",
+      "appearancePool": "chip_ocular",
+      "glyph": "+",
+      "color": "neon_cyan",
+      "slot": "ocular",
+      "tags": ["augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 3 },
+        { "factionId": "purist", "onInstall": -4 }
+      ],
+      "corruptionCost": 4,
+      "minAugmentHandling": 0,
+      "incompatibleWith": ["targeting_link"],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 5, "weight": 115, "branches": ["undercity"] },
+      "description": "A cloudy replacement lens. Crosshairs drift until they don't. Depth perception is a suggestion.",
+      "passives": [
+        { "kind": "to_hit_mod", "against": "ranged", "amount": 2 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "clinic_bone_lacing",
+      "name": "Clinic-Scrap Bone Lacing",
+      "unknownName": "Clinic-Scrap Latch ROM",
+      "appearancePool": "chip_skeletal",
+      "glyph": "+",
+      "color": "chrome",
+      "slot": "skeletal",
+      "tags": ["combat", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 6 },
+        { "factionId": "purist", "onInstall": -10 }
+      ],
+      "corruptionCost": 12,
+      "minAugmentHandling": 1,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 2, "depthMax": 7, "weight": 70, "branches": ["undercity", "black_clinic"] },
+      "description": "Carbon wrap pulled from a clinic dumpster. Bones stop breaking. Doors start to.",
+      "passives": [
+        { "kind": "stat_mod", "stat": "might", "amount": 3 },
+        { "kind": "damage_mod", "against": "melee", "amount": 2 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "neural_coprocessor",
+      "name": "Neural Coprocessor",
+      "unknownName": "Uncalibrated Neural Chip",
+      "appearancePool": "chip_neural",
+      "glyph": "+",
+      "color": "neon_magenta",
+      "slot": "neural",
+      "tags": ["neural", "hacking", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 5 },
+        { "factionId": "purist", "onInstall": -8 }
+      ],
+      "corruptionCost": 10,
+      "minAugmentHandling": 1,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 2, "depthMax": 7, "weight": 75, "branches": ["undercity", "server_vaults"] },
+      "description": "A second thought-lane soldered onto the first. ICE puzzles get slower. Sleep gets thinner.",
+      "passives": [
+        { "kind": "stat_mod", "stat": "tech", "amount": 2 },
+        { "kind": "skill_mod", "skill": "hacking", "amount": 2 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "subdermal_cloak",
+      "name": "Subdermal Cloak",
+      "unknownName": "Grey-Market Dermal ROM",
+      "appearancePool": "chip_dermal",
+      "glyph": "+",
+      "color": "static",
+      "slot": "dermal",
+      "tags": ["stealth", "illegal", "purist_banned", "augment_chip", "active"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 6, "onUse": 1 },
+        { "factionId": "purist", "onInstall": -14 }
+      ],
+      "corruptionCost": 14,
+      "minAugmentHandling": 2,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 3, "depthMax": 8, "weight": 50, "branches": ["undercity", "black_clinic"] },
+      "description": "Chromatophores under the skin, military surplus, leaking. You shimmer. Cameras argue with themselves.",
+      "passives": [
+        { "kind": "skill_mod", "skill": "stealth", "amount": 2 }
+      ],
+      "actives": [
+        {
+          "id": "shimmer",
+          "name": "Shimmer",
+          "autCost": 8,
+          "cooldownAut": 200,
+          "heatGenerated": 0,
+          "noiseLevel": "silent",
+          "effect": {
+            "id": "cloak",
+            "needsCombatLogic": true,
+            "target": "self",
+            "params": { "durationAut": 80, "breakOnAttack": true }
+          }
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "adrenal_spike",
+      "name": "Adrenal Spike",
+      "unknownName": "Bootleg Adrenal Wafer",
+      "appearancePool": "chip_cardiovascular",
+      "glyph": "+",
+      "color": "warning",
+      "slot": "cardiovascular",
+      "tags": ["combat", "illegal", "augment_chip", "active"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 4, "onUse": 2 },
+        { "factionId": "purist", "onInstall": -10 }
+      ],
+      "corruptionCost": 16,
+      "minAugmentHandling": 2,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 3, "depthMax": 8, "weight": 55, "branches": ["undercity", "black_clinic"] },
+      "description": "A tap in the gland they told you not to touch. Time stretches. Afterward your hands shake like a cheap motor.",
+      "passives": [],
+      "actives": [
+        {
+          "id": "spike",
+          "name": "Spike",
+          "autCost": 6,
+          "cooldownAut": 250,
+          "heatGenerated": 8,
+          "noiseLevel": "quiet",
+          "effect": {
+            "id": "speed_overclock",
+            "needsCombatLogic": true,
+            "target": "self",
+            "params": { "speedBonus": 50, "durationAut": 60, "crashSlow": 20, "crashAut": 40 }
+          }
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "targeting_link",
+      "name": "Targeting Link",
+      "unknownName": "Uncalibrated Optic Chip",
+      "appearancePool": "chip_ocular",
+      "glyph": "+",
+      "color": "corpo_gold",
+      "slot": "ocular",
+      "tags": ["combat", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 5 },
+        { "factionId": "purist", "onInstall": -7 }
+      ],
+      "corruptionCost": 12,
+      "minAugmentHandling": 2,
+      "incompatibleWith": ["pawnshop_optic"],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 4, "depthMax": 9, "weight": 48, "branches": ["undercity", "corpo_tower"] },
+      "description": "Corpo marksmanship firmware with the loyalty ping filed off. Weak points light up. So do you, on their network, sometimes.",
+      "passives": [
+        { "kind": "skill_mod", "skill": "gunplay", "amount": 2 },
+        { "kind": "to_hit_mod", "against": "ranged", "amount": 1 }
+      ],
+      "actives": [],
+      "triggers": [
+        {
+          "event": "on_hit",
+          "chance": 0.2,
+          "cooldownAut": 30,
+          "effect": {
+            "id": "weakspot",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "critBonus": 0.15, "armorPierce": 2 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "monowire_tendons",
+      "name": "Monowire Tendons",
+      "unknownName": "Rusty Skeletal Wafer",
+      "appearancePool": "chip_skeletal",
+      "glyph": "+",
+      "color": "neon_cyan",
+      "slot": "skeletal",
+      "tags": ["combat", "illegal", "purist_banned", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 8 },
+        { "factionId": "purist", "onInstall": -16 }
+      ],
+      "corruptionCost": 18,
+      "minAugmentHandling": 3,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 5, "depthMax": 11, "weight": 30, "branches": ["black_clinic", "undercity"] },
+      "description": "Wire for tendons. You move like a glitch. The sound is a violin string snapping in a wet alley.",
+      "passives": [
+        { "kind": "speed_mod", "amount": 20 },
+        { "kind": "aut_cost_mod", "against": "melee", "amount": -2 },
+        { "kind": "skill_mod", "skill": "melee", "amount": 1 }
+      ],
+      "actives": [],
+      "triggers": []
+    },
+    {
+      "id": "black_ice_wetware",
+      "name": "Black ICE Wetware",
+      "unknownName": "Bootleg Wetware Wafer",
+      "appearancePool": "chip_neural",
+      "glyph": "+",
+      "color": "blood",
+      "slot": "neural",
+      "tags": ["neural", "hacking", "illegal", "augment_chip", "active"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 7, "onUse": 2 },
+        { "factionId": "purist", "onInstall": -12 }
+      ],
+      "corruptionCost": 20,
+      "minAugmentHandling": 4,
+      "incompatibleWith": ["ghost_protocol"],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 5, "depthMax": 11, "weight": 28, "branches": ["server_vaults", "black_clinic"] },
+      "description": "Counter-ICE grown in a jar. When you raise the shield, incoming hacks eat themselves. You taste copper for an hour.",
+      "passives": [
+        { "kind": "skill_mod", "skill": "hacking", "amount": 1 }
+      ],
+      "actives": [
+        {
+          "id": "ice_wall",
+          "name": "ICE Wall",
+          "autCost": 10,
+          "cooldownAut": 220,
+          "heatGenerated": 6,
+          "noiseLevel": "quiet",
+          "effect": {
+            "id": "ice_shield",
+            "needsCombatLogic": true,
+            "target": "self",
+            "params": { "durationAut": 100, "hackDefense": 6 }
+          }
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "pain_editor",
+      "name": "Pain Editor",
+      "unknownName": "Scratched Skull ROM",
+      "appearancePool": "chip_neural",
+      "glyph": "+",
+      "color": "static",
+      "slot": "neural",
+      "tags": ["neural", "illegal", "purist_banned", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 9 },
+        { "factionId": "purist", "onInstall": -18 }
+      ],
+      "corruptionCost": 24,
+      "minAugmentHandling": 4,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 6, "depthMax": 12, "weight": 24, "branches": ["black_clinic"] },
+      "description": "It does not stop the hole. It stops you caring. Street docs love it. Priests do not. Neither do your remaining nerves.",
+      "passives": [
+        { "kind": "stat_mod", "stat": "maxHp", "amount": 4 }
+      ],
+      "actives": [],
+      "triggers": [
+        {
+          "event": "on_damage_taken",
+          "chance": 1,
+          "cooldownAut": 0,
+          "effect": {
+            "id": "damage_reduction",
+            "needsCombatLogic": true,
+            "target": "self",
+            "params": { "flatReduce": 2, "minDamage": 1 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "overclock_core",
+      "name": "Overclock Core",
+      "unknownName": "Bootleg Reflex Wafer",
+      "appearancePool": "chip_combat",
+      "glyph": "+",
+      "color": "warning",
+      "slot": "combat",
+      "tags": ["combat", "illegal", "augment_chip", "active"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 6, "onUse": 3 },
+        { "factionId": "purist", "onInstall": -12 }
+      ],
+      "corruptionCost": 22,
+      "minAugmentHandling": 4,
+      "incompatibleWith": [],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 6, "depthMax": 12, "weight": 22, "branches": ["undercity", "server_vaults"] },
+      "description": "A combat-bus capacitor that dumps everything at once. Nearby chrome locks. Yours included, if you are greedy.",
+      "passives": [
+        { "kind": "damage_mod", "against": "melee", "amount": 1 }
+      ],
+      "actives": [
+        {
+          "id": "emp_dump",
+          "name": "EMP Dump",
+          "autCost": 12,
+          "cooldownAut": 300,
+          "heatGenerated": 35,
+          "noiseLevel": "deafening",
+          "effect": {
+            "id": "emp_burst",
+            "needsCombatLogic": true,
+            "target": "aoe",
+            "params": { "radius": 3, "durationAut": 40, "electronicsOnly": true, "selfRisk": 0.15 }
+          }
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "chrome_heart",
+      "name": "Chrome Heart",
+      "unknownName": "Tick-Tock Pump ROM",
+      "appearancePool": "chip_cardiovascular",
+      "glyph": "+",
+      "color": "chrome",
+      "slot": "cardiovascular",
+      "tags": ["illegal", "purist_banned", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 12 },
+        { "factionId": "purist", "onInstall": -22 }
+      ],
+      "corruptionCost": 28,
+      "minAugmentHandling": 5,
+      "incompatibleWith": ["greymarket_heart_pump"],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "very_rare", "depthMin": 8, "depthMax": 15, "weight": 12, "branches": ["black_clinic", "corpo_tower"] },
+      "description": "A full replacement. It hums in the quiet. Wounds close like they are embarrassed. Heat slides off you like rain on wax.",
+      "passives": [
+        { "kind": "hp_max_mod", "amount": 12 },
+        { "kind": "heat_mod", "amount": -8 }
+      ],
+      "actives": [],
+      "triggers": [
+        {
+          "event": "on_kill",
+          "chance": 1,
+          "cooldownAut": 0,
+          "effect": {
+            "id": "regeneration",
+            "needsCombatLogic": true,
+            "target": "self",
+            "params": { "perAut": 0.05, "burstHealOnKill": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_protocol",
+      "name": "Ghost Protocol",
+      "unknownName": "Scratched Skull ROM",
+      "appearancePool": "chip_neural",
+      "glyph": "+",
+      "color": "static",
+      "slot": "neural",
+      "tags": ["neural", "stealth", "illegal", "purist_banned", "augment_chip", "passive"],
+      "factionHooks": [
+        { "factionId": "ripper_doc", "onInstall": 10 },
+        { "factionId": "purist", "onInstall": -24 }
+      ],
+      "corruptionCost": 32,
+      "minAugmentHandling": 6,
+      "incompatibleWith": ["black_ice_wetware"],
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "very_rare", "depthMin": 8, "depthMax": 15, "weight": 10, "branches": ["server_vaults", "black_clinic"] },
+      "description": "You stop existing on most ledgers. Heat forgets you. The chip does not. It writes you down somewhere worse.",
+      "passives": [
+        { "kind": "skill_mod", "skill": "stealth", "amount": 3 },
+        { "kind": "heat_mod", "amount": -12 }
+      ],
+      "actives": [],
+      "triggers": [
+        {
+          "event": "on_hack",
+          "chance": 0.1,
+          "cooldownAut": 100,
+          "effect": {
+            "id": "glitch_misfire",
+            "needsCombatLogic": true,
+            "target": "self",
+            "params": { "selfStunAut": 15 }
+          }
+        }
+      ]
+    }
+  ]
+}

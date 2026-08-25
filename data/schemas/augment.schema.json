@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberdelver.local/schemas/augment.schema.json",
+  "title": "CYBERDELVER augment chip catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "entries"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/augmentDefinition" }
+    }
+  },
+  "$defs": {
+    "augmentDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "unknownName", "appearancePool", "glyph", "color", "slot",
+        "tags", "corruptionCost", "minAugmentHandling", "incompatibleWith",
+        "identifiedByDefault", "spawn", "description", "passives", "actives", "triggers"
+      ],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/defId" },
+        "name": { "type": "string", "minLength": 1 },
+        "unknownName": { "type": "string", "minLength": 1 },
+        "appearancePool": { "type": "string", "minLength": 1 },
+        "glyph": { "type": "string", "minLength": 1, "maxLength": 2 },
+        "color": { "$ref": "common.schema.json#/$defs/colorToken" },
+        "slot": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "combat", "neural", "stealth", "hacking", "illegal",
+              "purist_banned", "augment_chip", "active", "passive"
+            ]
+          }
+        },
+        "factionHooks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/factionHook" }
+        },
+        "corruptionCost": { "type": "integer", "minimum": 0 },
+        "minAugmentHandling": { "type": "integer", "minimum": 0 },
+        "incompatibleWith": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/defId" }
+        },
+        "identifiedByDefault": { "type": "boolean" },
+        "spawn": { "$ref": "common.schema.json#/$defs/spawnTable" },
+        "description": { "type": "string" },
+        "passives": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/passive" }
+        },
+        "actives": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/active" }
+        },
+        "triggers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/trigger" }
+        }
+      }
+    },
+    "factionHook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factionId"],
+      "properties": {
+        "factionId": { "type": "string" },
+        "onInstall": { "type": "integer" },
+        "onUse": { "type": "integer" },
+        "onRemove": { "type": "integer" }
+      }
+    },
+    "passive": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "stat", "amount"],
+          "properties": {
+            "kind": { "const": "stat_mod" },
+            "stat": { "$ref": "common.schema.json#/$defs/statId" },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "skill", "amount"],
+          "properties": {
+            "kind": { "const": "skill_mod" },
+            "skill": { "$ref": "common.schema.json#/$defs/skillId" },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "const": "armor_mod" },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "against", "amount"],
+          "properties": {
+            "kind": { "const": "damage_mod" },
+            "against": { "type": "string", "enum": ["melee", "ranged", "hack"] },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "against", "amount"],
+          "properties": {
+            "kind": { "const": "to_hit_mod" },
+            "against": { "type": "string", "enum": ["melee", "ranged", "hack"] },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "against", "amount"],
+          "properties": {
+            "kind": { "const": "aut_cost_mod" },
+            "against": { "type": "string", "enum": ["melee", "ranged", "hack", "move"] },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "const": "heat_mod" },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "const": "corruption_resist" },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "const": "hp_max_mod" },
+            "amount": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "amount"],
+          "properties": {
+            "kind": { "const": "speed_mod" },
+            "amount": { "type": "integer" }
+          }
+        }
+      ]
+    },
+    "active": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "autCost", "cooldownAut", "heatGenerated", "noiseLevel", "effect"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/defId" },
+        "name": { "type": "string" },
+        "autCost": { "type": "integer", "minimum": 1 },
+        "cooldownAut": { "type": "integer", "minimum": 0 },
+        "heatGenerated": { "type": "integer", "minimum": 0 },
+        "noiseLevel": { "$ref": "common.schema.json#/$defs/noiseLevel" },
+        "effect": { "$ref": "common.schema.json#/$defs/contentEffect" }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "chance", "cooldownAut", "effect"],
+      "properties": {
+        "event": {
+          "type": "string",
+          "enum": ["on_hit", "on_crit", "on_damage_taken", "on_hack", "on_kill"]
+        },
+        "chance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "cooldownAut": { "type": "integer", "minimum": 0 },
+        "effect": { "$ref": "common.schema.json#/$defs/contentEffect" }
+      }
+    }
+  }
+}

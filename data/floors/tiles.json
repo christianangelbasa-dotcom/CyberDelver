@@ -1,0 +1,203 @@
+{
+  "legend": {
+    "unexploredGlyph": " ",
+    "unexploredColor": "default",
+    "seenColor": "static",
+    "visitedInLosUsesTileColor": true,
+    "notes": "Fog states: unexplored (never in LOS) / seen (mapped, not stepped) / visited (stood on or autoexplored). Seen tiles keep fogGlyph; visited tiles use glyph."
+  },
+  "tiles": [
+    {
+      "id": "void",
+      "aliases": ["empty"],
+      "glyph": " ",
+      "fogGlyph": " ",
+      "color": "default",
+      "flags": ["blocked"]
+    },
+    {
+      "id": "wall",
+      "aliases": ["uc_wall"],
+      "glyph": "#",
+      "fogGlyph": "#",
+      "color": "chrome",
+      "flags": ["blocked"]
+    },
+    {
+      "id": "floor",
+      "aliases": ["uc_floor"],
+      "glyph": ".",
+      "fogGlyph": ",",
+      "color": "default",
+      "flags": []
+    },
+    {
+      "id": "door",
+      "aliases": ["uc_door"],
+      "glyph": "+",
+      "fogGlyph": "+",
+      "color": "warning",
+      "flags": []
+    },
+    {
+      "id": "door_locked",
+      "aliases": [],
+      "glyph": "+",
+      "fogGlyph": "+",
+      "color": "blood",
+      "flags": ["blocked"]
+    },
+    {
+      "id": "stairs_up",
+      "aliases": [],
+      "glyph": "<",
+      "fogGlyph": "<",
+      "color": "neon_cyan",
+      "flags": []
+    },
+    {
+      "id": "stairs_down",
+      "aliases": [],
+      "glyph": ">",
+      "fogGlyph": ">",
+      "color": "neon_cyan",
+      "flags": []
+    },
+    {
+      "id": "portal_server",
+      "aliases": [],
+      "glyph": "%",
+      "fogGlyph": "%",
+      "color": "neon_cyan",
+      "flags": []
+    },
+    {
+      "id": "portal_corpo",
+      "aliases": [],
+      "glyph": "%",
+      "fogGlyph": "%",
+      "color": "corpo_gold",
+      "flags": []
+    },
+    {
+      "id": "portal_clinic",
+      "aliases": [],
+      "glyph": "%",
+      "fogGlyph": "%",
+      "color": "blood",
+      "flags": []
+    },
+    {
+      "id": "loot_cache",
+      "aliases": [],
+      "glyph": "$",
+      "fogGlyph": "$",
+      "color": "corpo_gold",
+      "flags": []
+    },
+    {
+      "id": "terminal",
+      "aliases": [],
+      "glyph": "T",
+      "fogGlyph": "T",
+      "color": "neon_cyan",
+      "flags": ["cover"]
+    },
+    {
+      "id": "cover_crate",
+      "aliases": ["cover"],
+      "glyph": "=",
+      "fogGlyph": "=",
+      "color": "chrome",
+      "flags": ["cover"]
+    },
+    {
+      "id": "window",
+      "aliases": [],
+      "glyph": "|",
+      "fogGlyph": "|",
+      "color": "neon_magenta",
+      "flags": ["blocked", "transparent"]
+    },
+    {
+      "id": "hazard_toxic",
+      "aliases": ["toxic"],
+      "glyph": "~",
+      "fogGlyph": "~",
+      "color": "warning",
+      "flags": ["hazard", "liquid"]
+    },
+    {
+      "id": "hazard_spark",
+      "aliases": ["spark"],
+      "glyph": "^",
+      "fogGlyph": "^",
+      "color": "neon_magenta",
+      "flags": ["hazard"]
+    },
+    {
+      "id": "sv_wall",
+      "aliases": [],
+      "glyph": "#",
+      "fogGlyph": "#",
+      "color": "neon_cyan",
+      "flags": ["blocked"]
+    },
+    {
+      "id": "sv_floor",
+      "aliases": [],
+      "glyph": ".",
+      "fogGlyph": ",",
+      "color": "neon_cyan",
+      "flags": []
+    },
+    {
+      "id": "ct_wall",
+      "aliases": [],
+      "glyph": "#",
+      "fogGlyph": "#",
+      "color": "corpo_gold",
+      "flags": ["blocked"]
+    },
+    {
+      "id": "ct_floor",
+      "aliases": [],
+      "glyph": ".",
+      "fogGlyph": ",",
+      "color": "corpo_gold",
+      "flags": []
+    },
+    {
+      "id": "bc_wall",
+      "aliases": [],
+      "glyph": "#",
+      "fogGlyph": "#",
+      "color": "blood",
+      "flags": ["blocked"]
+    },
+    {
+      "id": "bc_floor",
+      "aliases": [],
+      "glyph": ".",
+      "fogGlyph": ",",
+      "color": "blood",
+      "flags": []
+    },
+    {
+      "id": "rack",
+      "aliases": ["server_rack"],
+      "glyph": "Π",
+      "fogGlyph": "Π",
+      "color": "neon_cyan",
+      "flags": ["blocked", "cover"]
+    },
+    {
+      "id": "gurney",
+      "aliases": [],
+      "glyph": "=",
+      "fogGlyph": "=",
+      "color": "blood",
+      "flags": ["cover"]
+    }
+  ]
+}

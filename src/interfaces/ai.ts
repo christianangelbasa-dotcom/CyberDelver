@@ -1,5 +1,5 @@
 import type { WorldState } from '../core/world.js';
-import type { EntityId } from '../core/types.js';
+import type { BehaviorId, EntityId } from '../core/types.js';
 import type { ActionIntent } from '../events/events.js';
 
 export type AIActionResult = {
@@ -8,7 +8,11 @@ export type AIActionResult = {
   reason?: string;
 };
 
-/** Enemy AI agent implements — one action per NPC turn. */
+/**
+ * Enemy AI agent implements — one action per NPC turn.
+ * Blackboard shape: `EnemyAIBlackboard`. State machine: data/enemies/ai-states.json.
+ * Shout uses ActionKind 'wait' + payload { aiVerb: 'shout' } (see SHOUT_INTENT).
+ */
 export interface IEnemyAI {
   /** Choose next action for NPC when it has sufficient energy. */
   chooseAction(world: WorldState, entityId: EntityId): AIActionResult;
@@ -22,5 +26,5 @@ export interface IEnemyAI {
 
 /** Registry mapping behaviorId → AI implementation. */
 export interface IAIRegistry {
-  get(behaviorId: import('../core/types.js').BehaviorId): IEnemyAI | undefined;
+  get(behaviorId: BehaviorId): IEnemyAI | undefined;
 }

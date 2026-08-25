@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "municipal_watch",
+  "name": "Municipal Watch",
+  "abbrev": "MUN",
+  "patron": false,
+  "maxStanding": 0,
+  "boons": [],
+  "behaviorHooks": [],
+  "wrathConfig": {
+    "simmeringThreshold": 0,
+    "activeThreshold": 0,
+    "effects": []
+  }
+}

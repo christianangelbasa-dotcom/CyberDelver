@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberdelver.local/schemas/corruption.schema.json",
+  "title": "CYBERDELVER cyber-corruption rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "max", "stackPenaltyPerExtraChip",
+    "augmentHandlingReductionPerLevel", "augmentHandlingReductionCap",
+    "defaultChassisMultiplier", "thresholds"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "max": { "type": "integer", "minimum": 1 },
+    "stackPenaltyPerExtraChip": { "type": "number", "minimum": 0 },
+    "augmentHandlingReductionPerLevel": { "type": "number", "minimum": 0 },
+    "augmentHandlingReductionCap": { "type": "number", "minimum": 0, "maximum": 1 },
+    "defaultChassisMultiplier": { "type": "number", "minimum": 0 },
+    "thresholds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "min", "flavor", "effects"],
+        "properties": {
+          "id": { "type": "string" },
+          "min": { "type": "integer", "minimum": 0 },
+          "flavor": { "type": "string" },
+          "effects": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/contentEffect" }
+          }
+        }
+      }
+    }
+  }
+}

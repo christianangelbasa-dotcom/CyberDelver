@@ -1,0 +1,116 @@
+{
+  "comment": "Spawn-density contract between IDungeonGenerator and IHeatRules / IHeatSpawnHandler. Heat does not spawn during generateFloor; lingering on a floor scales extra spawns after TurnPipeline step 5 (ARCHITECTURE.md §2.4). Ambiguity A4: IHeatRules enqueues HeatSpawnRequest; map gen places slots; combat/AI instantiates monsters. MonsterDefIds must match data/enemies/catalog.json — see docs/id-registry.md §1.2–1.4.",
+  "heatMax": 1000,
+  "preferUnexplored": true,
+  "minEmptyTilesBetweenSpawns": 4,
+  "bands": [
+    {
+      "id": "calm",
+      "minHeat": 0,
+      "maxHeat": 199,
+      "densityMul": [1.0, 1.0],
+      "table": "base",
+      "effectId": null
+    },
+    {
+      "id": "patrol_ping",
+      "minHeat": 200,
+      "maxHeat": 499,
+      "densityMul": [1.15, 1.5],
+      "table": "patrol",
+      "effectId": "spawn_patrol_drone"
+    },
+    {
+      "id": "elite_response",
+      "minHeat": 500,
+      "maxHeat": 799,
+      "densityMul": [1.5, 2.25],
+      "table": "elite",
+      "effectId": "spawn_elite_squad"
+    },
+    {
+      "id": "lockdown",
+      "minHeat": 800,
+      "maxHeat": 1000,
+      "densityMul": [2.25, 3.25],
+      "table": "lockdown",
+      "effectId": "floor_lockdown_alarm"
+    }
+  ],
+  "thresholdEffects": {
+    "spawn_patrol_drone": { "monsterId": "patrol_drone", "count": [1, 2] },
+    "spawn_elite_squad": {
+      "monsterId": "corpo_contractor",
+      "count": [2, 2],
+      "extra": { "monsterId": "patrol_drone", "count": [1, 1] }
+    },
+    "floor_lockdown_alarm": {
+      "monsterId": "killteam_captain",
+      "count": [1, 1],
+      "extra": { "monsterId": "patrol_drone", "count": [2, 3] }
+    }
+  },
+  "depthTables": {
+    "undercity": [
+      {
+        "minDepth": 1,
+        "maxDepth": 2,
+        "entries": [
+          { "monsterId": "alley_stickman", "weight": 5 },
+          { "monsterId": "watcher_drone", "weight": 2 },
+          { "monsterId": "scrap_hound", "weight": 2 }
+        ]
+      },
+      {
+        "minDepth": 3,
+        "maxDepth": 6,
+        "entries": [
+          { "monsterId": "alley_stickman", "weight": 6 },
+          { "monsterId": "watcher_drone", "weight": 3 },
+          { "monsterId": "patrol_drone", "weight": 1 }
+        ]
+      },
+      {
+        "minDepth": 7,
+        "maxDepth": 12,
+        "entries": [
+          { "monsterId": "alley_stickman", "weight": 3 },
+          { "monsterId": "patrol_drone", "weight": 3 },
+          { "monsterId": "corpo_contractor", "weight": 2 },
+          { "monsterId": "signal_witch", "weight": 1 }
+        ]
+      }
+    ],
+    "server_vaults": [
+      {
+        "minDepth": 1,
+        "maxDepth": 5,
+        "entries": [
+          { "monsterId": "signal_witch", "weight": 6 },
+          { "monsterId": "patrol_drone", "weight": 3 }
+        ]
+      }
+    ],
+    "corpo_tower": [
+      {
+        "minDepth": 1,
+        "maxDepth": 6,
+        "entries": [
+          { "monsterId": "corpo_contractor", "weight": 4 },
+          { "monsterId": "watcher_drone", "weight": 2 },
+          { "monsterId": "killteam_captain", "weight": 1 }
+        ]
+      }
+    ],
+    "black_clinic": [
+      {
+        "minDepth": 1,
+        "maxDepth": 4,
+        "entries": [
+          { "monsterId": "vat_escapee", "weight": 7 },
+          { "monsterId": "scrap_hound", "weight": 2 }
+        ]
+      }
+    ]
+  }
+}

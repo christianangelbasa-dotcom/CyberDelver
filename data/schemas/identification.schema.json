@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberdelver.local/schemas/identification.schema.json",
+  "title": "CYBERDELVER identification / calibration rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "rules", "pools", "diagnosticKitId"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "diagnosticKitId": { "$ref": "common.schema.json#/$defs/defId" },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installYields", "usesToFullyIdentify",
+        "diagnosticKitFullyIdentifies", "shopIdentifies"
+      ],
+      "properties": {
+        "installYields": { "enum": [true, false, "partial"] },
+        "usesToFullyIdentify": { "type": "integer", "minimum": 1 },
+        "diagnosticKitFullyIdentifies": { "type": "boolean" },
+        "shopIdentifies": { "type": "boolean" }
+      }
+    },
+    "pools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "names"],
+        "properties": {
+          "id": { "type": "string" },
+          "names": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

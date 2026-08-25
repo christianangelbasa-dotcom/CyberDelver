@@ -1,0 +1,30 @@
+id: uc_data_drop
+name: Dead Drop Terminal
+minDepth: 1
+maxDepth: 4
+branches:
+  - undercity
+tags:
+  - undercity
+  - loot
+weight: 10
+unique: false
+connectGlyph: "+"
+map: |
+  #######
+  #.....#
+  #.T$..#
+  #.....#
+  ##+####
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "T":
+    tile: terminal
+  "$":
+    tile: loot_cache
+    lootTable: data_chip_drop
+  "+":
+    tile: door

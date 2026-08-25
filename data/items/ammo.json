@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "pistol_round",
+      "name": "Pistol Rounds",
+      "unknownName": "Loose Rounds",
+      "appearancePool": "ranged_plain",
+      "glyph": "=",
+      "color": "chrome",
+      "tags": ["ammo"],
+      "category": "ammo",
+      "stackable": true,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 8, "weight": 160, "branches": ["undercity"] },
+      "description": "Bent brass and whoever's powder. Fits the holdout and anything else that pretends to be a .32.",
+      "ammo": { "ammoType": "pistol_round", "stackMax": 40 }
+    },
+    {
+      "id": "smg_round",
+      "name": "SMG Rounds",
+      "unknownName": "Loose Rounds",
+      "appearancePool": "ranged_plain",
+      "glyph": "=",
+      "color": "chrome",
+      "tags": ["ammo"],
+      "category": "ammo",
+      "stackable": true,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 2, "depthMax": 9, "weight": 140, "branches": ["undercity"] },
+      "description": "Small, mean, and sold by the coffee-can. Gutter SMGs eat them like candy.",
+      "ammo": { "ammoType": "smg_round", "stackMax": 80 }
+    },
+    {
+      "id": "shell",
+      "name": "Scattergun Shells",
+      "unknownName": "Loose Rounds",
+      "appearancePool": "ranged_plain",
+      "glyph": "=",
+      "color": "warning",
+      "tags": ["ammo"],
+      "category": "ammo",
+      "stackable": true,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 2, "depthMax": 10, "weight": 100, "branches": ["undercity", "corpo_tower"] },
+      "description": "Riot loads with the less-lethal stamp scratched off.",
+      "ammo": { "ammoType": "shell", "stackMax": 24 }
+    },
+    {
+      "id": "rifle_round",
+      "name": "Rifle Rounds",
+      "unknownName": "Loose Rounds",
+      "appearancePool": "ranged_plain",
+      "glyph": "=",
+      "color": "corpo_gold",
+      "tags": ["ammo"],
+      "category": "ammo",
+      "stackable": true,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "uncommon", "depthMin": 4, "depthMax": 12, "weight": 90, "branches": ["undercity", "corpo_tower"] },
+      "description": "Tower-issue brass. The watermark says you are not supposed to have these.",
+      "ammo": { "ammoType": "rifle_round", "stackMax": 30 }
+    },
+    {
+      "id": "energy_cell",
+      "name": "Energy Cell",
+      "unknownName": "Warm Brick",
+      "appearancePool": "ranged_calibrated",
+      "glyph": "=",
+      "color": "neon_magenta",
+      "tags": ["ammo"],
+      "category": "ammo",
+      "stackable": true,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "uncommon", "depthMin": 5, "depthMax": 15, "weight": 70, "branches": ["undercity", "server_vaults"] },
+      "description": "A warm brick that ticks. Plasma casters drink them. So do fires, if you drop one.",
+      "ammo": { "ammoType": "energy_cell", "stackMax": 20 }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/ui/**/*.ts",
+    "src/core/**/*.ts",
+    "src/entities/**/*.ts",
+    "src/events/**/*.ts",
+    "src/factions/**/*.ts",
+    "src/items/item.ts",
+    "src/items/augment.ts",
+    "src/gen/fog.ts",
+    "src/gen/los.ts",
+    "src/gen/tiles.ts",
+    "src/gen/cells.ts"
+  ]
+}

@@ -6,9 +6,16 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "build": "tsc",
+    "gen:sample": "tsc && node dist/gen/cli.js",
+    "map:smoke": "tsc -p tsconfig.smoke.json && node dist/gen/map-move-smoke.js",
+    "play:smoke": "tsc && node dist/bootstrap/play-smoke.js",
+    "heat:smoke": "tsc && node dist/combat/heat-smoke.js",
+    "content:load": "tsc && node dist/content/cli.js",
+    "ui:demo": "tsc -p tsconfig.ui.json && node dist/ui/demo.js"
   },
   "devDependencies": {
-    "typescript": "^5.5.0"
+    "typescript": "^5.5.0",
+    "@types/node": "^22.10.0"
   }
 }

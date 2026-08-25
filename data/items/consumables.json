@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "diagnostic_kit",
+      "name": "Diagnostic Kit",
+      "unknownName": "Scratched Scanner Pack",
+      "appearancePool": "scanner",
+      "glyph": "?",
+      "color": "neon_cyan",
+      "tags": ["consumable", "scanner"],
+      "category": "consumable",
+      "stackable": true,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 1, "depthMax": 10, "weight": 80, "branches": ["undercity", "black_clinic"] },
+      "description": "A ripper-doc handset that still boots. Point it at a chip or a sealed weapon and the firmware stops lying. Usually.",
+      "consumable": {
+        "uses": 1,
+        "autCost": 10,
+        "effectId": "identify_item",
+        "target": "item",
+        "heatGenerated": 0,
+        "noiseLevel": "quiet"
+      }
+    }
+  ]
+}

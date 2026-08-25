@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "core.v1",
+  "dcssNote": "Maps to mon-behv: SLEEP/WANDER/SEEK/ATTACK/FLEE/CORNERED. Call-for-backup is the shout-then-fight beat DCSS uses for intelligent monsters.",
+  "shoutIntent": {
+    "kind": "wait",
+    "payload": { "aiVerb": "shout" },
+    "note": "FLAG architect: consider promoting shout to ActionKind. Until then IEnemyAI emits wait+payload; onNoise fans out to hear-radius allies."
+  },
+  "states": [
+    {
+      "id": "idle",
+      "dcssParallel": "BEH_SLEEP",
+      "summary": "Powered down, sleeping, or vat-sealed. Wait. Wake on adjacent disturbance, damage, or loud noise.",
+      "preferredAction": "wait"
+    },
+    {
+      "id": "patrol",
+      "dcssParallel": "BEH_WANDER",
+      "summary": "Follow waypoints or random-walk. Default for drones, mercs, dogs. Does not chase.",
+      "preferredAction": "move"
+    },
+    {
+      "id": "alert",
+      "dcssParallel": "BEH_SEEK",
+      "summary": "Heard noise or lost LOS. Move toward lastKnownPlayer. Expire into return if not reacquired.",
+      "preferredAction": "move"
+    },
+    {
+      "id": "aggro",
+      "dcssParallel": "BEH_ATTACK",
+      "summary": "Player in sight. Close or use a ranged/hack slot. Smart types shout first if they have not this alert.",
+      "preferredAction": "attack"
+    },
+    {
+      "id": "call_for_backup",
+      "dcssParallel": "shout / alert allies",
+      "summary": "One-aut shout (siren, howl, radio, ICE ping). Then aggro. Respects shoutCooldownAut.",
+      "preferredAction": "shout"
+    },
+    {
+      "id": "flee",
+      "dcssParallel": "BEH_FLEE",
+      "summary": "HP below fleeHpPercent. Path away from player. Netrunners live here; drones and experiments never enter.",
+      "preferredAction": "move"
+    },
+    {
+      "id": "cornered",
+      "dcssParallel": "BEH_CORNERED",
+      "summary": "Wanted to flee but no walkable tile farther from the player. Desperate attack, then re-evaluate.",
+      "preferredAction": "attack"
+    },
+    {
+      "id": "return",
+      "dcssParallel": "return to patrol / BEH_WANDER after losing target",
+      "summary": "Alert expired. Walk home / next waypoint, then patrol. Reset shoutedThisAlert.",
+      "preferredAction": "move"
+    }
+  ],
+  "transitions": [
+    { "from": "idle", "to": "alert", "when": "powered_or_disturbed" },
+    { "from": "idle", "to": "aggro", "when": "sees_player" },
+    { "from": "patrol", "to": "alert", "when": "noise_in_range" },
+    { "from": "patrol", "to": "alert", "when": "ally_shout", "requiresFlag": "shouts" },
+    { "from": "patrol", "to": "aggro", "when": "sees_player" },
+    { "from": "patrol", "to": "aggro", "when": "packmate_aggro", "requiresFlag": "pack" },
+    { "from": "alert", "to": "aggro", "when": "sees_player" },
+    { "from": "alert", "to": "return", "when": "alert_expired" },
+    { "from": "aggro", "to": "call_for_backup", "when": "can_shout", "requiresFlag": "shouts" },
+    { "from": "aggro", "to": "flee", "when": "hp_below_flee", "requiresFlee": true },
+    { "from": "aggro", "to": "alert", "when": "lost_sight" },
+    { "from": "call_for_backup", "to": "aggro", "when": "shout_done" },
+    { "from": "call_for_backup", "to": "flee", "when": "hp_below_flee", "requiresFlee": true },
+    { "from": "flee", "to": "cornered", "when": "cannot_flee" },
+    { "from": "flee", "to": "aggro", "when": "hp_above_flee" },
+    { "from": "flee", "to": "return", "when": "reached_safety" },
+    { "from": "cornered", "to": "flee", "when": "can_flee" },
+    { "from": "cornered", "to": "aggro", "when": "cornered_timeout" },
+    { "from": "return", "to": "patrol", "when": "reached_home" },
+    { "from": "return", "to": "aggro", "when": "sees_player" },
+    { "from": "return", "to": "alert", "when": "noise_in_range" }
+  ]
+}

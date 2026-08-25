@@ -1,0 +1,159 @@
+{
+  "fromAgent": "items-augments",
+  "toAgent": "combat",
+  "schemaVersion": 1,
+  "summary": "Effects with needsCombatLogic=true cannot be resolved as stat stickers. Implement these in ICombatResolver / IStatusEffectScheduler. Numbers live in data/ — do not hardcode.",
+  "genericReadOnly": {
+    "note": "Apply these by reading item/augment JSON. No special-case per defId.",
+    "effectIds": [
+      "stat_mod",
+      "skill_mod",
+      "speed_mod",
+      "heat_mod",
+      "hp_max_mod",
+      "damage_mod",
+      "to_hit_mod",
+      "aut_cost_mod",
+      "noise_mod",
+      "armor_mod",
+      "durability_mod",
+      "corruption_resist"
+    ],
+    "alsoRead": [
+      "weapon.skill + weapon.minSkill (to-hit / delay penalty below minSkill)",
+      "weapon.autCost, range, damage, damageType, noiseLevel, heatGenerated",
+      "weapon.handed=two blocks secondary slot",
+      "weapon.ammoType / ammoCapacity",
+      "hack.* for ActionKind hack",
+      "augment passives while installed"
+    ]
+  },
+  "effectsNeedingResolverLogic": [
+    {
+      "effectId": "emp_burst",
+      "sources": ["pulse_probe", "overclock_core", "emp_coil"],
+      "summary": "Stun/disable electronic or heavily-augmented targets in radius. Needs electronics/drone tags, LOS, duration, and overclock_core selfRisk.",
+      "suggestedStatus": "emp_stun"
+    },
+    {
+      "effectId": "overheat",
+      "sources": ["hydro_maul", "gutter_smg", "weeping_plasma", "overclocked_capacitor"],
+      "summary": "Per-attack heat on the weapon instance. At misfireAt, attack fizzles and may self-damage (plasma). Wait/rest cools by coolPerWait. Separate from floor Heat.",
+      "suggestedStatus": "weapon_heat"
+    },
+    {
+      "effectId": "stun_on_hit",
+      "sources": ["shock_baton"],
+      "summary": "Chance to set TurnActorComponent.stunTurns / remainingAut on the target."
+    },
+    {
+      "effectId": "knockback",
+      "sources": ["rebar_club", "hydro_maul"],
+      "summary": "Push target tiles along the attack vector if the destination is passable. Ask IMapQuery."
+    },
+    {
+      "effectId": "cone_attack",
+      "sources": ["riot_scattergun"],
+      "summary": "Multi-tile cone from attacker facing. Damage falloffPerTile. Needs facing + LOS."
+    },
+    {
+      "effectId": "burst_fire",
+      "sources": ["gutter_smg"],
+      "summary": "N independent to-hit rolls in one action. Consume N ammo. spreadPenalty on later shots."
+    },
+    {
+      "effectId": "armor_pierce",
+      "sources": ["corpo_marksman", "targeting_link"],
+      "summary": "Subtract ignoreArmor from target armor before damage. targeting_link also adds critBonus via weakspot."
+    },
+    {
+      "effectId": "bleed",
+      "sources": ["mono_edge", "chrome_katana"],
+      "summary": "DoT via IStatusEffectScheduler. tickDamage every tick, durationAut."
+    },
+    {
+      "effectId": "hack_as_melee",
+      "sources": ["jury_icepick"],
+      "summary": "Melee-range attack that uses hacking skill for to-hit and can apply iceDamage vs electronic tags. Ambiguity A1: treat as overlay-on-map until netrunning plane is decided."
+    },
+    {
+      "effectId": "hijack_drone",
+      "sources": ["black_ice_needle"],
+      "summary": "Temporary control of targets with tag electronic (or equivalent). DurationAut. Failure should still cost the hack aut/heatOnFail."
+    },
+    {
+      "effectId": "ice_pierce",
+      "sources": ["deck_spike"],
+      "summary": "Ignore ignoreIce points of hack defense / ICE."
+    },
+    {
+      "effectId": "silent_hack",
+      "sources": ["deck_spike"],
+      "summary": "Force noiseLevel silent and skip AI-onNoise for this action even if the hack tool's base noise would be higher."
+    },
+    {
+      "effectId": "cloak",
+      "sources": ["subdermal_cloak"],
+      "summary": "Stealth/invisibility status. breakOnAttack. AI should lose lock; player glyph/color handling is UI."
+    },
+    {
+      "effectId": "speed_overclock",
+      "sources": ["adrenal_spike"],
+      "summary": "Temporary speedBonus, then crashSlow for crashAut. Haste/slow via TurnActorComponent.speed or actionCostMultiplier."
+    },
+    {
+      "effectId": "weakspot",
+      "sources": ["targeting_link"],
+      "summary": "On-hit proc: extra crit chance and armorPierce for that hit (or next hit — pick one and document)."
+    },
+    {
+      "effectId": "ice_shield",
+      "sources": ["black_ice_wetware"],
+      "summary": "Temporary hackDefense bonus vs incoming hack/ICE. Does not block bullets."
+    },
+    {
+      "effectId": "damage_reduction",
+      "sources": ["pain_editor"],
+      "summary": "Flat reduce incoming HP damage, never below minDamage. Always-on while installed (trigger chance is 1)."
+    },
+    {
+      "effectId": "regeneration",
+      "sources": ["chrome_heart"],
+      "summary": "While installed, heal perAut (0.05 → 1 HP / 20 aut). On kill, burstHealOnKill extra. HoT belongs on IStatusEffectScheduler."
+    },
+    {
+      "effectId": "stat_flicker",
+      "sources": ["corruption.json:flicker"],
+      "summary": "At corruption ≥25, periodically lie about might/finesse/tech for a beat (UI + to-hit), then restore. Not a permanent drain."
+    },
+    {
+      "effectId": "stat_drain",
+      "sources": ["corruption.json:drain"],
+      "summary": "At corruption ≥50, tick-reduce a random stat (DCSS stat-drain analog) until a chip is removed or a clinic clears it."
+    },
+    {
+      "effectId": "glitch_misfire",
+      "sources": ["corruption.json:glitch", "ghost_protocol"],
+      "summary": "Chance that an attack/hack fizzles. ghost_protocol can self-stun on hack proc."
+    },
+    {
+      "effectId": "random_stun",
+      "sources": ["corruption.json:glitch"],
+      "summary": "Chance on action to stun self (lockjaw / seizure)."
+    },
+    {
+      "effectId": "forced_glitch_uninstall",
+      "sources": ["corruption.json:critical"],
+      "summary": "Chance per 100 aut to forcibly uninstall a random chip (with damage). Coordinate with IAugmentRules.onRemove."
+    },
+    {
+      "effectId": "permanent_stat_drain",
+      "sources": ["corruption.json:critical"],
+      "summary": "Rare permanent stat loss (DCSS mutation-like). Needs a persist flag on StatsComponent or a new injury component — flag Architect if you add a field."
+    }
+  ],
+  "heatVsOverheat": {
+    "floorHeat": "WorldState.heat — hunger-clock analog. Weapon heatGenerated and augment heat_mod feed IHeatRules.",
+    "weaponOverheat": "Per-item instance meter from effect overheat. Not the same counter. Do not conflate."
+  }
+}

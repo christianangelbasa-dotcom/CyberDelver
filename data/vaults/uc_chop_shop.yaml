@@ -1,0 +1,40 @@
+id: uc_chop_shop
+name: Abandoned Chop Shop
+minDepth: 2
+maxDepth: 6
+branches:
+  - undercity
+  - black_clinic
+tags:
+  - undercity
+  - black_clinic
+  - danger
+  - loot
+weight: 8
+unique: true
+connectGlyph: "+"
+map: |
+  #########
+  #.=...=.#
+  #.$$....#
+  #....+..#
+  #.g.....#
+  #.~.....#
+  #########
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "=":
+    tile: cover
+  "$":
+    tile: loot_cache
+    lootTable: street_weapons
+  "+":
+    tile: door
+  "g":
+    tile: floor
+    monster: boosted_thug
+  "~":
+    tile: hazard_toxic

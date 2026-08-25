@@ -25,6 +25,10 @@ export type FactionDefinition = {
   /** Actions that modify standing — resolved by IFactionRules */
   behaviorHooks: string[];
   wrathConfig: FactionWrathConfig;
+  /** Player-selectable patron (A3). NPC-only defs set false or omit. */
+  patron?: boolean;
+  /** HUD abbrev — see docs/id-registry.md §2.2 */
+  abbrev?: string;
 };
 
 export type FactionBoonThreshold = {

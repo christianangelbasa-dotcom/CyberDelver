@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "slots": [
+    {
+      "id": "neural",
+      "name": "Neural Port",
+      "description": "Wetware jack at the base of the skull. Chips here talk to ICE, pain, and memory."
+    },
+    {
+      "id": "ocular",
+      "name": "Ocular Socket",
+      "description": "Replacement lens or overlay. Aiming, tagging, and cheap night-sight."
+    },
+    {
+      "id": "combat",
+      "name": "Combat Bus",
+      "description": "Reflex/weapon-link implant along the spine. Fast hands, dumb ideas."
+    },
+    {
+      "id": "skeletal",
+      "name": "Skeletal Latch",
+      "description": "Bone lacing and tendon anchors. Strength, swing speed, and joint noise."
+    },
+    {
+      "id": "dermal",
+      "name": "Dermal Bed",
+      "description": "Subskin weave. Armor, camouflage, the stuff that peels in the shower."
+    },
+    {
+      "id": "cardiovascular",
+      "name": "Cardio Port",
+      "description": "Heart pump, adrenal tap, heat sink. You notice it when it hiccups."
+    }
+  ],
+  "proposedChassisCapacity": {
+    "meat": {
+      "neural": 1,
+      "ocular": 1,
+      "combat": 0,
+      "skeletal": 0,
+      "dermal": 1,
+      "cardiovascular": 1
+    },
+    "cyborg": {
+      "neural": 1,
+      "ocular": 1,
+      "combat": 1,
+      "skeletal": 1,
+      "dermal": 1,
+      "cardiovascular": 1
+    },
+    "full_conversion": {
+      "neural": 2,
+      "ocular": 1,
+      "combat": 2,
+      "skeletal": 2,
+      "dermal": 2,
+      "cardiovascular": 1
+    }
+  }
+}

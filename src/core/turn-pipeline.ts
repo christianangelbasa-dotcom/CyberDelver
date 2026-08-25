@@ -10,6 +10,7 @@ import type { IItemResolver } from '../interfaces/items.js';
 import type { IFactionRules, IHeatRules } from '../interfaces/factions.js';
 import type { IMapQuery } from '../interfaces/dungeon.js';
 import type { IAIRegistry } from '../interfaces/ai.js';
+import { getActionOwner, type ActionOwner } from './action-routing.js';
 import { requireComponent, getComponent } from '../entities/entity.js';
 import {
   advancePlayerTurnIndex,
@@ -18,8 +19,8 @@ import {
   energyCostForAction,
   energyGainForAut,
   getFloorHeat,
-} from '../core/clock.js';
-import { DEFAULT_CLOCK_CONSTANTS } from '../core/clock.js';
+} from './clock.js';
+import { DEFAULT_CLOCK_CONSTANTS } from './clock.js';
 
 /** Dependencies injected into the turn pipeline. */
 export type TurnPipelineDeps = {
@@ -38,6 +39,8 @@ export type TurnPipelineResult = {
   turnConsumed: boolean;
 };
 
+type PerformCheck = { ok: true } | { ok: false; reason: string };
+
 /**
  * Orchestrates one player action through the full tick loop.
  * Stub implementation — resolves descriptors and advances clock;
@@ -53,33 +56,30 @@ export class TurnPipeline {
       return { events, turnConsumed: false };
     }
 
-    // 1. Validate
-    const combatCheck = this.deps.combat.canPerform(world, intent);
-    const itemCheck = this.deps.items.canPerform(world, intent);
-    if (!combatCheck.ok && !itemCheck.ok) {
-      const reason = combatCheck.ok ? (itemCheck as { ok: false; reason: string }).reason : combatCheck.reason;
-      const rejected = { type: 'ActionRejected' as const, reason, intent };
+    const owner = getActionOwner(intent.kind);
+
+    // 1. Validate — only the owning resolver (ARCHITECTURE.md §2.3.1)
+    const check = this.canPerformForOwner(world, intent, owner);
+    if (!check.ok) {
+      const rejected = { type: 'ActionRejected' as const, reason: check.reason, intent };
       this.deps.events.emit(rejected);
       events.push(rejected);
       return { events, turnConsumed: false };
     }
 
-    // 2. Resolve (combat first, then items — agents coordinate via intent.kind)
-    const combatResult = this.deps.combat.resolve(world, intent);
-    events.push(...combatResult.events);
-    const itemResult = this.deps.items.resolve(world, intent);
-    events.push(...itemResult.events);
+    // 2. Resolve — owning resolver only
+    const resolved = this.resolveForOwner(world, intent, owner);
+    events.push(...resolved.events);
 
     const descriptor =
-      this.deps.combat.describeAction(world, intent) ??
-      this.deps.items.describeAction(world, intent) ?? {
+      this.describeForOwner(world, intent, owner) ?? {
         kind: intent.kind,
         autCost: DEFAULT_CLOCK_CONSTANTS.BASE_MOVE_AUT_COST,
         heatGenerated: 0,
         noiseLevel: 'quiet' as const,
       };
 
-    const autCost = combatResult.autCostOverride ?? itemResult.autCostOverride ?? descriptor.autCost;
+    const autCost = resolved.autCostOverride ?? descriptor.autCost;
 
     // 3. Advance player clock
     const turnActor = requireComponent(player, 'turn_actor');
@@ -89,16 +89,16 @@ export class TurnPipeline {
     advancePlayerTurnIndex(world.clock);
 
     const prevHeat = getFloorHeat(world.heat, world.currentFloorId);
-    const heatDelta =
-      combatResult.heatOverride ??
-      itemResult.heatOverride ??
+    const actionHeat =
+      resolved.heatOverride ??
       this.deps.heat.heatForAction(world, {
         floorId: world.currentFloorId,
         source: 'action',
         action: intent,
         actorId: intent.actorId,
       });
-    const newHeat = addFloorHeat(world.heat, world.currentFloorId, heatDelta);
+    const passiveHeat = this.deps.heat.passiveHeatPerAut(world, world.currentFloorId) * autCost;
+    const newHeat = addFloorHeat(world.heat, world.currentFloorId, actionHeat + passiveHeat);
     events.push(
       ...this.deps.factions.onAction(world, { actorId: intent.actorId, action: intent }),
     );
@@ -124,16 +124,61 @@ export class TurnPipeline {
     return { events, turnConsumed: true };
   }
 
+  private canPerformForOwner(world: WorldState, intent: ActionIntent, owner: ActionOwner): PerformCheck {
+    switch (owner) {
+      case 'map':
+        return this.deps.map.canPerform(world, intent);
+      case 'combat':
+        return this.deps.combat.canPerform(world, intent);
+      case 'items':
+        return this.deps.items.canPerform(world, intent);
+      case 'factions':
+        return this.deps.factions.canPerform(world, intent);
+    }
+  }
+
+  private resolveForOwner(
+    world: WorldState,
+    intent: ActionIntent,
+    owner: ActionOwner,
+  ): { events: GameEvent[]; autCostOverride?: number; heatOverride?: number } {
+    switch (owner) {
+      case 'map':
+        return this.deps.map.resolve?.(world, intent) ?? { events: [] };
+      case 'combat':
+        return this.deps.combat.resolve(world, intent);
+      case 'items':
+        return this.deps.items.resolve(world, intent);
+      case 'factions':
+        return this.deps.factions.resolve?.(world, intent) ?? { events: [] };
+    }
+  }
+
+  private describeForOwner(
+    world: WorldState,
+    intent: ActionIntent,
+    owner: ActionOwner,
+  ): ActionDescriptor | null {
+    switch (owner) {
+      case 'map':
+        return this.deps.map.describeAction?.(world, intent) ?? null;
+      case 'combat':
+        return this.deps.combat.describeAction(world, intent);
+      case 'items':
+        return this.deps.items.describeAction(world, intent);
+      case 'factions':
+        return this.deps.factions.describeAction?.(world, intent) ?? null;
+    }
+  }
+
   private runNpcTicks(world: WorldState, playerAutCost: number, events: GameEvent[]): void {
     let budget = DEFAULT_CLOCK_CONSTANTS.MAX_NPC_ACTIONS_PER_PLAYER_TURN;
     const player = world.entities.get(world.playerId)!;
     const playerActor = requireComponent(player, 'turn_actor');
 
-    // Grant NPCs energy for elapsed aut during player action
     this.grantEnergyForAut(world, playerAutCost);
 
     while (budget-- > 0) {
-      // Player gets next turn when they can afford baseline move
       const playerMoveCost = energyCostForAction(
         DEFAULT_CLOCK_CONSTANTS.BASE_MOVE_AUT_COST,
         playerActor.speed,
@@ -149,29 +194,30 @@ export class TurnPipeline {
       const { intent } = ai.chooseAction(world, nextNpc.id);
       if (!intent) continue;
 
-      const result = this.deps.combat.resolve(world, intent);
+      const owner = getActionOwner(intent.kind);
+      const check = this.canPerformForOwner(world, intent, owner);
+      if (!check.ok) continue;
+
+      const result = this.resolveForOwner(world, intent, owner);
       events.push(...result.events);
 
-      const desc = this.deps.combat.describeAction(world, intent);
+      const desc = this.describeForOwner(world, intent, owner);
       const autCost = result.autCostOverride ?? desc?.autCost ?? DEFAULT_CLOCK_CONSTANTS.BASE_MOVE_AUT_COST;
       const actor = requireComponent(nextNpc, 'turn_actor');
       actor.energy -= energyCostForAction(autCost, actor.speed);
       advanceWorldAut(world.clock, autCost);
       this.grantEnergyForAut(world, autCost);
 
-      const h = addFloorHeat(
-        world.heat,
-        world.currentFloorId,
-        this.deps.heat.heatForAction(world, {
-          floorId: world.currentFloorId,
-          source: 'action',
-          action: intent,
-          actorId: nextNpc.id,
-        }),
-      );
-      events.push(
-        ...this.deps.heat.checkThresholds(world, world.currentFloorId, h - 1, h),
-      );
+      const prevH = getFloorHeat(world.heat, world.currentFloorId);
+      const npcActionHeat = this.deps.heat.heatForAction(world, {
+        floorId: world.currentFloorId,
+        source: 'action',
+        action: intent,
+        actorId: nextNpc.id,
+      });
+      const npcPassiveHeat = this.deps.heat.passiveHeatPerAut(world, world.currentFloorId) * autCost;
+      const newH = addFloorHeat(world.heat, world.currentFloorId, npcActionHeat + npcPassiveHeat);
+      events.push(...this.deps.heat.checkThresholds(world, world.currentFloorId, prevH, newH));
     }
   }
 
@@ -209,8 +255,18 @@ export class TurnPipeline {
 /** Describe action without mutating world — for UI previews. */
 export function describeIntent(
   world: WorldState,
-  deps: Pick<TurnPipelineDeps, 'combat' | 'items'>,
+  deps: Pick<TurnPipelineDeps, 'map' | 'combat' | 'items' | 'factions'>,
   intent: ActionIntent,
 ): ActionDescriptor | null {
-  return deps.combat.describeAction(world, intent) ?? deps.items.describeAction(world, intent);
+  const owner = getActionOwner(intent.kind);
+  switch (owner) {
+    case 'map':
+      return deps.map.describeAction?.(world, intent) ?? null;
+    case 'combat':
+      return deps.combat.describeAction(world, intent);
+    case 'items':
+      return deps.items.describeAction(world, intent);
+    case 'factions':
+      return deps.factions.describeAction?.(world, intent) ?? null;
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "purist",
+  "name": "Purist Front",
+  "abbrev": "PUR",
+  "patron": true,
+  "maxStanding": 15,
+  "boons": [
+    { "minStanding": 5, "boonId": "pur_cleanse" },
+    { "minStanding": 10, "boonId": "pur_reject_chrome" },
+    { "minStanding": 12, "boonId": "pur_expose_augments" }
+  ],
+  "behaviorHooks": ["augment_install", "augment_use", "augment_remove", "standing_decay"],
+  "wrathConfig": {
+    "simmeringThreshold": 5,
+    "activeThreshold": 2,
+    "effects": ["pur_wrath_hunter", "pur_wrath_excommunication"]
+  }
+}

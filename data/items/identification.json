@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "diagnosticKitId": "diagnostic_kit",
+  "rules": {
+    "installYields": "partial",
+    "usesToFullyIdentify": 1,
+    "diagnosticKitFullyIdentifies": true,
+    "shopIdentifies": true
+  },
+  "pools": {
+    "melee_plain": {
+      "id": "melee_plain",
+      "names": ["Greasy Street Iron", "Unbranded Blade", "Pawnshop Cutter"]
+    },
+    "melee_calibrated": {
+      "id": "melee_calibrated",
+      "names": ["Uncalibrated Blade", "Sealed Impact Tool", "Warranty-Stripped Stick"]
+    },
+    "ranged_plain": {
+      "id": "ranged_plain",
+      "names": ["No-Name Sidearm", "Tape-Wrapped Piece", "Alley Iron"]
+    },
+    "ranged_calibrated": {
+      "id": "ranged_calibrated",
+      "names": ["Uncalibrated Firearm", "Factory-Sealed Longarm", "Scratched Heat Gun"]
+    },
+    "hack_tool": {
+      "id": "hack_tool",
+      "names": ["Uncalibrated Probe", "Greasy Deck Spike", "Bootleg ICE Pick"]
+    },
+    "scanner": {
+      "id": "scanner",
+      "names": ["Scratched Scanner Pack", "Ripper-Doc Handset", "Corpo Calibrator"]
+    },
+    "weapon_mod": {
+      "id": "weapon_mod",
+      "names": ["Unlabeled Barrel Kit", "Greasy Clip-On", "Bootleg Firmware Dongle"]
+    },
+    "chip_neural": {
+      "id": "chip_neural",
+      "names": ["Uncalibrated Neural Chip", "Bootleg Wetware Wafer", "Scratched Skull ROM"]
+    },
+    "chip_ocular": {
+      "id": "chip_ocular",
+      "names": ["Uncalibrated Optic Chip", "Cloudy Lens Wafer", "Pawnshop Eye ROM"]
+    },
+    "chip_combat": {
+      "id": "chip_combat",
+      "names": ["Uncalibrated Combat Chip", "Bootleg Reflex Wafer", "Scratched Muscle ROM"]
+    },
+    "chip_skeletal": {
+      "id": "chip_skeletal",
+      "names": ["Uncalibrated Bone Chip", "Clinic-Scrap Latch ROM", "Rusty Skeletal Wafer"]
+    },
+    "chip_dermal": {
+      "id": "chip_dermal",
+      "names": ["Uncalibrated Skin Chip", "Peeling Weave Wafer", "Grey-Market Dermal ROM"]
+    },
+    "chip_cardiovascular": {
+      "id": "chip_cardiovascular",
+      "names": ["Uncalibrated Heart Chip", "Tick-Tock Pump ROM", "Bootleg Adrenal Wafer"]
+    }
+  }
+}

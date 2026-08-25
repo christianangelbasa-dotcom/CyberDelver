@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "gutter_shiv",
+      "name": "Gutter Shiv",
+      "unknownName": "Greasy Street Iron",
+      "appearancePool": "melee_plain",
+      "glyph": ")",
+      "color": "chrome",
+      "tags": ["weapon", "melee"],
+      "category": "melee",
+      "skill": "melee",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 4, "weight": 140, "branches": ["undercity"] },
+      "description": "A stamped kitchen blade with electrical tape for a grip. Everyone in the Undercity has held one. Most still have the scar.",
+      "weapon": {
+        "skill": "melee",
+        "damage": { "dice": 1, "sides": 4, "bonus": 1 },
+        "damageType": "pierce",
+        "toHitBonus": 2,
+        "autCost": 8,
+        "range": 1,
+        "minSkill": 0,
+        "noiseLevel": "quiet",
+        "heatGenerated": 4,
+        "handed": "one",
+        "durability": 60,
+        "effects": []
+      }
+    },
+    {
+      "id": "rebar_club",
+      "name": "Rebar Club",
+      "unknownName": "Unbranded Blade",
+      "appearancePool": "melee_plain",
+      "glyph": "\\",
+      "color": "chrome",
+      "tags": ["weapon", "melee"],
+      "category": "melee",
+      "skill": "melee",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 5, "weight": 110, "branches": ["undercity"] },
+      "description": "Cut from a condemned overpass. Slow, honest, and it moves people who did not plan on moving.",
+      "weapon": {
+        "skill": "melee",
+        "damage": { "dice": 1, "sides": 8, "bonus": 0 },
+        "damageType": "blunt",
+        "toHitBonus": 0,
+        "autCost": 14,
+        "range": 1,
+        "minSkill": 0,
+        "noiseLevel": "loud",
+        "heatGenerated": 8,
+        "handed": "one",
+        "durability": 90,
+        "effects": [
+          {
+            "id": "knockback",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "chance": 0.25, "tiles": 1 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mono_edge",
+      "name": "Mono-Edge",
+      "unknownName": "Uncalibrated Blade",
+      "appearancePool": "melee_calibrated",
+      "glyph": ")",
+      "color": "neon_cyan",
+      "tags": ["weapon", "melee"],
+      "category": "melee",
+      "skill": "melee",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 2, "depthMax": 7, "weight": 70, "branches": ["undercity", "black_clinic"] },
+      "description": "A clinic scalpel stretched into a street knife. The edge is one molecule proud of the world and it does not clot polite.",
+      "weapon": {
+        "skill": "melee",
+        "damage": { "dice": 1, "sides": 6, "bonus": 2 },
+        "damageType": "slash",
+        "toHitBonus": 1,
+        "autCost": 9,
+        "range": 1,
+        "minSkill": 2,
+        "noiseLevel": "quiet",
+        "heatGenerated": 5,
+        "handed": "one",
+        "durability": 45,
+        "effects": [
+          {
+            "id": "bleed",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "chance": 0.4, "durationAut": 60, "tickDamage": 1 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shock_baton",
+      "name": "Warranty-Void Baton",
+      "unknownName": "Warranty-Stripped Stick",
+      "appearancePool": "melee_calibrated",
+      "glyph": "|",
+      "color": "warning",
+      "tags": ["weapon", "melee"],
+      "category": "melee",
+      "skill": "melee",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 3, "depthMax": 8, "weight": 65, "branches": ["undercity", "corpo_tower"] },
+      "description": "Mall-cop issue, firmware jailbroken, battery swollen. The shock still works. The safety interlock does not.",
+      "weapon": {
+        "skill": "melee",
+        "damage": { "dice": 1, "sides": 5, "bonus": 1 },
+        "damageType": "electric",
+        "toHitBonus": 1,
+        "autCost": 10,
+        "range": 1,
+        "minSkill": 2,
+        "noiseLevel": "loud",
+        "heatGenerated": 12,
+        "handed": "one",
+        "durability": 70,
+        "effects": [
+          {
+            "id": "stun_on_hit",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "chance": 0.3, "durationAut": 20 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chrome_katana",
+      "name": "Chrome Katana",
+      "unknownName": "Uncalibrated Blade",
+      "appearancePool": "melee_calibrated",
+      "glyph": "(",
+      "color": "chrome",
+      "tags": ["weapon", "melee", "illegal"],
+      "category": "melee",
+      "skill": "melee",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 5, "depthMax": 11, "weight": 35, "branches": ["undercity", "corpo_tower"] },
+      "description": "A corpo display piece that escaped a lobby. Mirror-finish, blood-groove, and a serial number filed into a prayer.",
+      "weapon": {
+        "skill": "melee",
+        "damage": { "dice": 1, "sides": 8, "bonus": 3 },
+        "damageType": "slash",
+        "toHitBonus": 2,
+        "autCost": 10,
+        "range": 1,
+        "minSkill": 4,
+        "noiseLevel": "quiet",
+        "heatGenerated": 6,
+        "handed": "one",
+        "durability": 80,
+        "effects": [
+          {
+            "id": "bleed",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "chance": 0.25, "durationAut": 80, "tickDamage": 2 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hydro_maul",
+      "name": "Hydro-Maul",
+      "unknownName": "Sealed Impact Tool",
+      "appearancePool": "melee_calibrated",
+      "glyph": "/",
+      "color": "blood",
+      "tags": ["weapon", "melee", "two_handed"],
+      "category": "melee",
+      "skill": "melee",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 6, "depthMax": 12, "weight": 28, "branches": ["undercity", "black_clinic"] },
+      "description": "Dockyard ram with a screaming pump. Hits like a vehicle. Cooks its own seals if you keep swinging.",
+      "weapon": {
+        "skill": "melee",
+        "damage": { "dice": 2, "sides": 6, "bonus": 2 },
+        "damageType": "blunt",
+        "toHitBonus": -1,
+        "autCost": 16,
+        "range": 1,
+        "minSkill": 5,
+        "noiseLevel": "deafening",
+        "heatGenerated": 18,
+        "handed": "two",
+        "durability": 100,
+        "effects": [
+          {
+            "id": "knockback",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "chance": 0.5, "tiles": 2 }
+          },
+          {
+            "id": "overheat",
+            "needsCombatLogic": true,
+            "target": "weapon",
+            "params": { "heatPerSwing": 20, "misfireAt": 80, "coolPerWait": 15 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "holdout_32",
+      "name": "Holdout .32",
+      "unknownName": "No-Name Sidearm",
+      "appearancePool": "ranged_plain",
+      "glyph": "}",
+      "color": "chrome",
+      "tags": ["weapon", "ranged"],
+      "category": "ranged",
+      "skill": "gunplay",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 4, "weight": 130, "branches": ["undercity"] },
+      "description": "Pocket pistol for people who cannot afford a better last argument. The serial is a smear.",
+      "weapon": {
+        "skill": "gunplay",
+        "damage": { "dice": 1, "sides": 6, "bonus": 0 },
+        "damageType": "pierce",
+        "toHitBonus": 1,
+        "autCost": 10,
+        "range": 5,
+        "minSkill": 0,
+        "noiseLevel": "loud",
+        "heatGenerated": 22,
+        "handed": "one",
+        "durability": 50,
+        "ammoType": "pistol_round",
+        "ammoCapacity": 7,
+        "effects": []
+      }
+    },
+    {
+      "id": "gutter_smg",
+      "name": "Gutter SMG",
+      "unknownName": "Tape-Wrapped Piece",
+      "appearancePool": "ranged_plain",
+      "glyph": "}",
+      "color": "static",
+      "tags": ["weapon", "ranged"],
+      "category": "ranged",
+      "skill": "gunplay",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 2, "depthMax": 6, "weight": 95, "branches": ["undercity"] },
+      "description": "Three guns welded into a spray. It empties a mag before you finish a thought, then the barrel starts to glow.",
+      "weapon": {
+        "skill": "gunplay",
+        "damage": { "dice": 1, "sides": 4, "bonus": 0 },
+        "damageType": "pierce",
+        "toHitBonus": 0,
+        "autCost": 12,
+        "range": 4,
+        "minSkill": 1,
+        "noiseLevel": "deafening",
+        "heatGenerated": 28,
+        "handed": "one",
+        "durability": 55,
+        "ammoType": "smg_round",
+        "ammoCapacity": 24,
+        "effects": [
+          {
+            "id": "burst_fire",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "shots": 3, "spreadPenalty": 2 }
+          },
+          {
+            "id": "overheat",
+            "needsCombatLogic": true,
+            "target": "weapon",
+            "params": { "heatPerSwing": 12, "misfireAt": 70, "coolPerWait": 10 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "riot_scattergun",
+      "name": "Riot Scattergun",
+      "unknownName": "Uncalibrated Firearm",
+      "appearancePool": "ranged_calibrated",
+      "glyph": "}",
+      "color": "warning",
+      "tags": ["weapon", "ranged", "two_handed"],
+      "category": "ranged",
+      "skill": "gunplay",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 2, "depthMax": 7, "weight": 60, "branches": ["undercity", "corpo_tower"] },
+      "description": "Crowd-control leftover. In a hallway it is a god. Past a dumpster it is a rude noise.",
+      "weapon": {
+        "skill": "gunplay",
+        "damage": { "dice": 1, "sides": 8, "bonus": 1 },
+        "damageType": "pierce",
+        "toHitBonus": 3,
+        "autCost": 14,
+        "range": 3,
+        "minSkill": 2,
+        "noiseLevel": "deafening",
+        "heatGenerated": 30,
+        "handed": "two",
+        "durability": 75,
+        "ammoType": "shell",
+        "ammoCapacity": 6,
+        "effects": [
+          {
+            "id": "cone_attack",
+            "needsCombatLogic": true,
+            "target": "aoe",
+            "params": { "width": 3, "falloffPerTile": 2 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "corpo_marksman",
+      "name": "Corpo Marksman Rifle",
+      "unknownName": "Factory-Sealed Longarm",
+      "appearancePool": "ranged_calibrated",
+      "glyph": "}",
+      "color": "corpo_gold",
+      "tags": ["weapon", "ranged", "two_handed"],
+      "category": "ranged",
+      "skill": "gunplay",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 4, "depthMax": 10, "weight": 45, "branches": ["undercity", "corpo_tower"] },
+      "description": "Tower security issue. The scope still has a loyalty watermark. The round does not care about cover the way you do.",
+      "weapon": {
+        "skill": "gunplay",
+        "damage": { "dice": 1, "sides": 10, "bonus": 1 },
+        "damageType": "pierce",
+        "toHitBonus": 3,
+        "autCost": 13,
+        "range": 8,
+        "minSkill": 3,
+        "noiseLevel": "loud",
+        "heatGenerated": 24,
+        "handed": "two",
+        "durability": 85,
+        "ammoType": "rifle_round",
+        "ammoCapacity": 8,
+        "effects": [
+          {
+            "id": "armor_pierce",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "ignoreArmor": 4 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "weeping_plasma",
+      "name": "Weeping Plasma Caster",
+      "unknownName": "Scratched Heat Gun",
+      "appearancePool": "ranged_calibrated",
+      "glyph": "}",
+      "color": "neon_magenta",
+      "tags": ["weapon", "ranged", "two_handed", "illegal"],
+      "category": "ranged",
+      "skill": "gunplay",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 6, "depthMax": 12, "weight": 22, "branches": ["undercity", "server_vaults"] },
+      "description": "A coolant leak is the name. The bolt arrives white and leaves a hole that keeps cooking. Pause or it cooks you too.",
+      "weapon": {
+        "skill": "gunplay",
+        "damage": { "dice": 2, "sides": 4, "bonus": 2 },
+        "damageType": "plasma",
+        "toHitBonus": 1,
+        "autCost": 14,
+        "range": 6,
+        "minSkill": 5,
+        "noiseLevel": "loud",
+        "heatGenerated": 32,
+        "handed": "two",
+        "durability": 40,
+        "ammoType": "energy_cell",
+        "ammoCapacity": 10,
+        "effects": [
+          {
+            "id": "overheat",
+            "needsCombatLogic": true,
+            "target": "weapon",
+            "params": { "heatPerSwing": 25, "misfireAt": 75, "coolPerWait": 12, "selfDamageOnMisfire": 4 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "jury_icepick",
+      "name": "Jury ICE-Pick",
+      "unknownName": "Bootleg ICE Pick",
+      "appearancePool": "hack_tool",
+      "glyph": "!",
+      "color": "static",
+      "tags": ["weapon", "hacking_tool", "melee"],
+      "category": "hacking_tool",
+      "skill": "hacking",
+      "equipSlot": "primary",
+      "stackable": false,
+      "identifiedByDefault": true,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 5, "weight": 100, "branches": ["undercity", "server_vaults"] },
+      "description": "A screwdriver, a stolen bus pin, and spite. You stab the port and you stab the person wearing it.",
+      "weapon": {
+        "skill": "hacking",
+        "damage": { "dice": 1, "sides": 3, "bonus": 1 },
+        "damageType": "pierce",
+        "toHitBonus": 0,
+        "autCost": 10,
+        "range": 1,
+        "minSkill": 0,
+        "noiseLevel": "quiet",
+        "heatGenerated": 6,
+        "handed": "one",
+        "durability": 40,
+        "effects": [
+          {
+            "id": "hack_as_melee",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "useHackSkill": true }
+          }
+        ]
+      },
+      "hack": {
+        "skill": "hacking",
+        "iceDamage": { "dice": 1, "sides": 4, "bonus": 0 },
+        "range": 1,
+        "autCost": 12,
+        "minSkill": 0,
+        "noiseLevel": "quiet",
+        "heatGenerated": 10,
+        "heatOnFail": 35,
+        "effects": [
+          {
+            "id": "hack_as_melee",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "useHackSkill": true }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pulse_probe",
+      "name": "Pulse Probe",
+      "unknownName": "Uncalibrated Probe",
+      "appearancePool": "hack_tool",
+      "glyph": "!",
+      "color": "neon_cyan",
+      "tags": ["hacking_tool", "illegal"],
+      "category": "hacking_tool",
+      "skill": "hacking",
+      "equipSlot": "utility_1",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 3, "depthMax": 8, "weight": 55, "branches": ["undercity", "server_vaults"] },
+      "description": "A short-range EMP masquerading as a diagnostic wand. Cameras, drones, and cheap chrome all sit down at once.",
+      "hack": {
+        "skill": "hacking",
+        "iceDamage": { "dice": 1, "sides": 6, "bonus": 1 },
+        "range": 4,
+        "autCost": 14,
+        "minSkill": 3,
+        "noiseLevel": "loud",
+        "heatGenerated": 20,
+        "heatOnFail": 40,
+        "effects": [
+          {
+            "id": "emp_burst",
+            "needsCombatLogic": true,
+            "target": "aoe",
+            "params": { "radius": 2, "durationAut": 50, "electronicsOnly": true }
+          }
+        ]
+      }
+    },
+    {
+      "id": "deck_spike",
+      "name": "Deck Spike",
+      "unknownName": "Greasy Deck Spike",
+      "appearancePool": "hack_tool",
+      "glyph": "!",
+      "color": "neon_magenta",
+      "tags": ["hacking_tool"],
+      "category": "hacking_tool",
+      "skill": "hacking",
+      "equipSlot": "utility_1",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 4, "depthMax": 9, "weight": 40, "branches": ["undercity", "server_vaults"] },
+      "description": "Needle-thin jack with stolen silent firmware. It does not knock. It is already inside.",
+      "hack": {
+        "skill": "hacking",
+        "iceDamage": { "dice": 1, "sides": 8, "bonus": 0 },
+        "range": 5,
+        "autCost": 11,
+        "minSkill": 3,
+        "noiseLevel": "silent",
+        "heatGenerated": 4,
+        "heatOnFail": 15,
+        "effects": [
+          {
+            "id": "silent_hack",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "suppressNoise": true }
+          },
+          {
+            "id": "ice_pierce",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "ignoreIce": 3 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "black_ice_needle",
+      "name": "Black ICE Needle",
+      "unknownName": "Uncalibrated Probe",
+      "appearancePool": "hack_tool",
+      "glyph": "!",
+      "color": "blood",
+      "tags": ["hacking_tool", "illegal"],
+      "category": "hacking_tool",
+      "skill": "hacking",
+      "equipSlot": "utility_1",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 5, "depthMax": 11, "weight": 20, "branches": ["server_vaults", "corpo_tower"] },
+      "description": "Military counter-ICE, street-filed. On a drone or a full-conversion it does not crash the target. It rents the body.",
+      "hack": {
+        "skill": "hacking",
+        "iceDamage": { "dice": 1, "sides": 8, "bonus": 2 },
+        "range": 4,
+        "autCost": 16,
+        "minSkill": 5,
+        "noiseLevel": "quiet",
+        "heatGenerated": 16,
+        "heatOnFail": 45,
+        "effects": [
+          {
+            "id": "hijack_drone",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "durationAut": 80, "requiresTag": "electronic" }
+          }
+        ]
+      }
+    }
+  ]
+}

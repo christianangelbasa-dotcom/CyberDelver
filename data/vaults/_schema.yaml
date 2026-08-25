@@ -1,0 +1,49 @@
+# CYBERDELVER vault schema (DCSS-style mini-vaults)
+# Hand-authored rooms overlaid onto procedural floors.
+# Loaded from data/vaults/*.yaml (this file is documentation only).
+#
+# Required:
+#   id            unique def id
+#   map           ASCII block (literal `|`). `#` here is a wall, not a YAML comment
+#   legend        glyph → tile / loot / monster
+#
+# Optional:
+#   name, minDepth, maxDepth, branches[], tags[], weight, unique, chance
+#   connectGlyph  perimeter glyph the generator tunnels to (default: any door `+`)
+#   orientable    if true, generator may rotate 90° (not yet applied; reserved)
+#
+# Legend values may be a tile alias string (`wall`) or a map:
+#   tile        tileset alias or absolute tile id
+#   lootTable   guaranteed ground loot (items agent instantiates; we stamp loot_cache)
+#   monster     guaranteed monster defId (combat/AI instantiates from spawn slots)
+#   guaranteed  default true when monster/lootTable present
+#
+# Placement: weighted pick among vaults whose branch, depth, and tags match.
+# Unique vaults appear at most once per run (tracked on the generator).
+
+id: string
+name: string
+minDepth: number              # inclusive, default 1
+maxDepth: number              # inclusive, default 99
+branches: [string]            # empty / omitted = any branch
+tags: [string]                # matched against branch.vaultTags
+weight: number                # pick weight, default 10
+unique: boolean               # default false
+chance: number                # 0..1 extra reject roll after pick, default 1
+orientable: boolean           # default false
+connectGlyph: string          # default "+"
+map: |
+  #####
+  #...#
+  #####
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "$":
+    tile: loot_cache
+    lootTable: example_table
+  "g":
+    tile: floor
+    monster: gutter_punk

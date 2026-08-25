@@ -1,0 +1,35 @@
+id: sv_server_cage
+name: ICE Cage
+minDepth: 1
+maxDepth: 5
+branches:
+  - server_vaults
+tags:
+  - server_vaults
+  - danger
+  - loot
+weight: 12
+unique: false
+connectGlyph: "+"
+map: |
+  #########
+  #Π.Π.Π.Π#
+  #.......#
+  #.T...$.#
+  #.......#
+  #Π.Π.Π.Π#
+  ####+####
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "Π":
+    tile: rack
+  "T":
+    tile: terminal
+  "$":
+    tile: loot_cache
+    lootTable: icebreaker_chips
+  "+":
+    tile: door

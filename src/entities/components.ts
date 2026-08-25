@@ -7,9 +7,9 @@ import type {
   ItemInstanceId,
   MonsterDefId,
   SkillId,
+  ThreatBand,
 } from '../core/types.js';
 import type { InstalledAugment } from '../items/augment.js';
-import type { ThreatBand } from '../enemies/types.js';
 
 /** Discriminator keys for the component map. */
 export type ComponentKind =
@@ -63,6 +63,9 @@ export type RenderableComponent = {
   color: ColorToken;
 };
 
+/** Run-start credits before chassis/origin bootstrap (Balance agent may override). */
+export const DEFAULT_STARTING_CREDITS = 0;
+
 export type StatsComponent = {
   kind: 'stats';
   hp: number;
@@ -71,6 +74,11 @@ export type StatsComponent = {
   might: number;
   finesse: number;
   tech: number;
+  /**
+   * Spendable currency (Q3). Player entity only — shops/economy read this field.
+   * NPCs/monsters: always 0 (they do not spend credits).
+   */
+  credits: number;
   /** Derived combat values may be cached here or computed on read */
 };
 
@@ -120,11 +128,18 @@ export type EquipmentComponent = {
 /** Slot kinds defined in data/augments/slots.json */
 export type AugmentSlotKind = string;
 
+/**
+ * Key in AugmentSlotsComponent.slots.
+ * - capacity 1 → bare kind (`neural`)
+ * - capacity n>1 → `{kind}_{index}` (`neural_0`, `neural_1`)
+ */
+export type AugmentSlotKey = string;
+
 export type AugmentSlotsComponent = {
   kind: 'augment_slots';
-  /** Per-chassis max slots — validated against content (Ambiguity A8) */
+  /** Per-chassis max slots — from chassis content (A8 resolved) */
   slotCapacity: Partial<Record<AugmentSlotKind, number>>;
-  slots: Partial<Record<AugmentSlotKind, InstalledAugment>>;
+  slots: Partial<Record<AugmentSlotKey, InstalledAugment>>;
 };
 
 export type FactionAffiliationComponent = {
@@ -137,7 +152,7 @@ export type FactionAffiliationComponent = {
 export type AIComponent = {
   kind: 'ai';
   behaviorId: BehaviorId;
-  /** Opaque blackboard for IEnemyAI */
+  /** Opaque at the ECS boundary; IEnemyAI should treat this as EnemyAIBlackboard. */
   blackboard: Record<string, unknown>;
 };
 

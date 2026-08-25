@@ -1,0 +1,30 @@
+id: uc_street_cache
+name: Street Cache
+minDepth: 1
+maxDepth: 3
+branches:
+  - undercity
+tags:
+  - undercity
+  - loot
+  - early
+weight: 14
+unique: false
+chance: 1
+connectGlyph: "+"
+map: |
+  #####
+  #...#
+  #.$.#
+  #+..#
+  #####
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "$":
+    tile: loot_cache
+    lootTable: early_street_cache
+  "+":
+    tile: door

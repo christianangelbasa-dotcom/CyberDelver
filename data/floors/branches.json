@@ -1,0 +1,165 @@
+{
+  "mainLine": "undercity",
+  "branches": [
+    {
+      "id": "undercity",
+      "name": "Undercity",
+      "kind": "main",
+      "depths": { "min": 1, "max": 12 },
+      "mapSize": { "width": 52, "height": 22 },
+      "bsp": {
+        "minPartition": 8,
+        "minRoom": 4,
+        "maxRoom": 11,
+        "roomPad": 1,
+        "extraLoopChance": 0.28,
+        "skipLeafChance": 0
+      },
+      "tileset": {
+        "wall": "wall",
+        "floor": "floor",
+        "door": "door",
+        "cover": "cover_crate"
+      },
+      "hazards": [
+        { "tileId": "hazard_toxic", "weight": 4, "minDepth": 1 },
+        { "tileId": "hazard_spark", "weight": 1, "minDepth": 2 }
+      ],
+      "hazardCount": { "base": 1, "perDepth": 1 },
+      "coverCount": { "base": 2, "perDepth": 1 },
+      "vaultTags": ["undercity", "generic"],
+      "vaultCount": { "min": 1, "max": 2 },
+      "spawn": {
+        "baseCount": 4,
+        "perDepth": 2,
+        "heatResponse": 1.0,
+        "tableId": "undercity"
+      },
+      "childEntries": [
+        {
+          "branchId": "server_vaults",
+          "portalTile": "portal_server",
+          "minDepth": 2,
+          "maxDepth": 5,
+          "placement": "first_eligible"
+        },
+        {
+          "branchId": "black_clinic",
+          "portalTile": "portal_clinic",
+          "minDepth": 3,
+          "maxDepth": 7,
+          "placement": "first_eligible"
+        },
+        {
+          "branchId": "corpo_tower",
+          "portalTile": "portal_corpo",
+          "minDepth": 4,
+          "maxDepth": 8,
+          "placement": "first_eligible"
+        }
+      ]
+    },
+    {
+      "id": "server_vaults",
+      "name": "Server Vaults",
+      "kind": "branch",
+      "depths": { "min": 1, "max": 5 },
+      "mapSize": { "width": 48, "height": 20 },
+      "bsp": {
+        "minPartition": 7,
+        "minRoom": 4,
+        "maxRoom": 9,
+        "roomPad": 1,
+        "extraLoopChance": 0.12,
+        "skipLeafChance": 0.04
+      },
+      "tileset": {
+        "wall": "sv_wall",
+        "floor": "sv_floor",
+        "door": "door",
+        "cover": "rack"
+      },
+      "hazards": [{ "tileId": "hazard_spark", "weight": 5, "minDepth": 1 }],
+      "hazardCount": { "base": 2, "perDepth": 2 },
+      "coverCount": { "base": 3, "perDepth": 1 },
+      "vaultTags": ["server_vaults", "generic"],
+      "vaultCount": { "min": 1, "max": 2 },
+      "spawn": {
+        "baseCount": 5,
+        "perDepth": 3,
+        "heatResponse": 1.25,
+        "tableId": "server_vaults"
+      },
+      "childEntries": []
+    },
+    {
+      "id": "corpo_tower",
+      "name": "Corpo Tower",
+      "kind": "branch",
+      "depths": { "min": 1, "max": 6 },
+      "mapSize": { "width": 50, "height": 22 },
+      "bsp": {
+        "minPartition": 8,
+        "minRoom": 5,
+        "maxRoom": 12,
+        "roomPad": 1,
+        "extraLoopChance": 0.18,
+        "skipLeafChance": 0.05
+      },
+      "tileset": {
+        "wall": "ct_wall",
+        "floor": "ct_floor",
+        "door": "door",
+        "cover": "cover_crate"
+      },
+      "hazards": [{ "tileId": "hazard_spark", "weight": 3, "minDepth": 1 }],
+      "hazardCount": { "base": 1, "perDepth": 1 },
+      "coverCount": { "base": 2, "perDepth": 1 },
+      "vaultTags": ["corpo_tower", "generic"],
+      "vaultCount": { "min": 1, "max": 2 },
+      "spawn": {
+        "baseCount": 6,
+        "perDepth": 3,
+        "heatResponse": 1.4,
+        "tableId": "corpo_tower"
+      },
+      "childEntries": []
+    },
+    {
+      "id": "black_clinic",
+      "name": "Black Clinic",
+      "kind": "branch",
+      "depths": { "min": 1, "max": 4 },
+      "mapSize": { "width": 46, "height": 20 },
+      "bsp": {
+        "minPartition": 7,
+        "minRoom": 4,
+        "maxRoom": 10,
+        "roomPad": 1,
+        "extraLoopChance": 0.16,
+        "skipLeafChance": 0.06
+      },
+      "tileset": {
+        "wall": "bc_wall",
+        "floor": "bc_floor",
+        "door": "door",
+        "cover": "gurney"
+      },
+      "hazards": [
+        { "tileId": "hazard_toxic", "weight": 5, "minDepth": 1 },
+        { "tileId": "hazard_spark", "weight": 1, "minDepth": 2 }
+      ],
+      "hazardCount": { "base": 3, "perDepth": 2 },
+      "coverCount": { "base": 2, "perDepth": 1 },
+      "vaultTags": ["black_clinic", "generic"],
+      "vaultCount": { "min": 1, "max": 2 },
+      "spawn": {
+        "baseCount": 5,
+        "perDepth": 2,
+        "heatResponse": 1.15,
+        "tableId": "black_clinic"
+      },
+      "childEntries": []
+    }
+  ]
+}

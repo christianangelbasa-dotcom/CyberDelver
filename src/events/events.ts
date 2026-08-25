@@ -5,7 +5,9 @@ import type {
   FactionId,
   FloorId,
   ItemInstanceId,
+  AugmentDefId,
 } from '../core/types.js';
+import type { AugmentSlotKey } from '../entities/components.js';
 
 /** Facts emitted after resolution — UI subscribes to these. */
 export type GameEvent =
@@ -15,6 +17,9 @@ export type GameEvent =
   | EntityDiedEvent
   | ItemPickedUpEvent
   | ItemIdentifiedEvent
+  | AugmentInstalledEvent
+  | AugmentRemovedEvent
+  | CorruptionChangedEvent
   | StandingChangedEvent
   | WrathTriggeredEvent
   | HeatThresholdCrossedEvent
@@ -59,6 +64,29 @@ export type ItemIdentifiedEvent = {
   type: 'ItemIdentified';
   itemInstanceId: ItemInstanceId;
   partial: boolean;
+};
+
+export type AugmentInstalledEvent = {
+  type: 'AugmentInstalled';
+  actorId: EntityId;
+  slotKey: AugmentSlotKey;
+  augmentDefId: AugmentDefId;
+};
+
+export type AugmentRemovedEvent = {
+  type: 'AugmentRemoved';
+  actorId: EntityId;
+  slotKey: AugmentSlotKey;
+  augmentDefId: AugmentDefId;
+};
+
+export type CorruptionChangedEvent = {
+  type: 'CorruptionChanged';
+  actorId: EntityId;
+  previousLevel: number;
+  newLevel: number;
+  /** Active threshold id from corruption.json, e.g. glitch */
+  thresholdId?: string;
 };
 
 export type StandingChangedEvent = {

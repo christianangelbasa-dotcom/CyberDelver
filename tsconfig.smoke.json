@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/gen/map-move-smoke.ts",
+    "src/gen/map-query.ts",
+    "src/gen/cells.ts",
+    "src/gen/los.ts",
+    "src/core/**/*.ts",
+    "src/entities/**/*.ts",
+    "src/events/**/*.ts",
+    "src/interfaces/dungeon.ts",
+    "src/interfaces/combat.ts",
+    "src/interfaces/items.ts",
+    "src/interfaces/factions.ts",
+    "src/interfaces/ai.ts",
+    "src/factions/standing.ts",
+    "src/items/item.ts",
+    "src/combat/heat-rules.ts"
+  ]
+}

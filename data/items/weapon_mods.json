@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "tape_wrap",
+      "name": "Tape Wrap",
+      "unknownName": "Greasy Clip-On",
+      "appearancePool": "weapon_mod",
+      "glyph": "*",
+      "color": "default",
+      "tags": ["mod"],
+      "category": "weapon_mod",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "common", "depthMin": 1, "depthMax": 6, "weight": 90, "branches": ["undercity"] },
+      "description": "Electrical tape and a prayer. Holds a grip together. Barely a modification.",
+      "weaponMod": {
+        "compatibleCategories": ["*"],
+        "effects": [
+          {
+            "id": "durability_mod",
+            "needsCombatLogic": false,
+            "target": "weapon",
+            "params": { "amount": 20 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bootleg_silencer",
+      "name": "Bootleg Silencer",
+      "unknownName": "Unlabeled Barrel Kit",
+      "appearancePool": "weapon_mod",
+      "glyph": "*",
+      "color": "static",
+      "tags": ["mod", "illegal"],
+      "category": "weapon_mod",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 2, "depthMax": 8, "weight": 55, "branches": ["undercity"] },
+      "description": "A soda bottle, steel wool, and a thread adapter. Drops the report one noise band if Combat honors noise_mod.",
+      "weaponMod": {
+        "compatibleCategories": ["ranged"],
+        "effects": [
+          {
+            "id": "noise_mod",
+            "needsCombatLogic": false,
+            "target": "weapon",
+            "params": { "bands": -1 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "overclocked_capacitor",
+      "name": "Overclocked Capacitor",
+      "unknownName": "Bootleg Firmware Dongle",
+      "appearancePool": "weapon_mod",
+      "glyph": "*",
+      "color": "warning",
+      "tags": ["mod", "illegal"],
+      "category": "weapon_mod",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "uncommon", "depthMin": 4, "depthMax": 11, "weight": 40, "branches": ["undercity", "server_vaults"] },
+      "description": "More voltage. More hole. More chance the barrel becomes modern art.",
+      "weaponMod": {
+        "compatibleCategories": ["ranged"],
+        "effects": [
+          {
+            "id": "damage_mod",
+            "needsCombatLogic": false,
+            "target": "weapon",
+            "params": { "bonus": 2 }
+          },
+          {
+            "id": "overheat",
+            "needsCombatLogic": true,
+            "target": "weapon",
+            "params": { "heatPerSwing": 10, "misfireAt": 65, "coolPerWait": 8 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "emp_coil",
+      "name": "EMP Coil",
+      "unknownName": "Unlabeled Barrel Kit",
+      "appearancePool": "weapon_mod",
+      "glyph": "*",
+      "color": "neon_cyan",
+      "tags": ["mod", "illegal"],
+      "category": "weapon_mod",
+      "stackable": false,
+      "identifiedByDefault": false,
+      "spawn": { "rarity": "rare", "depthMin": 5, "depthMax": 12, "weight": 25, "branches": ["server_vaults", "corpo_tower"] },
+      "description": "Wraps a hit in a short EMP cough. Fine on drones. Rude on anyone with a heart pump.",
+      "weaponMod": {
+        "compatibleCategories": ["melee", "ranged"],
+        "effects": [
+          {
+            "id": "emp_burst",
+            "needsCombatLogic": true,
+            "target": "target",
+            "params": { "radius": 0, "durationAut": 30, "electronicsOnly": true }
+          }
+        ]
+      }
+    }
+  ]
+}

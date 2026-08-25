@@ -1,0 +1,30 @@
+id: uc_ambush_alley
+name: Ambush Alley
+minDepth: 1
+maxDepth: 5
+branches:
+  - undercity
+tags:
+  - undercity
+  - danger
+weight: 9
+unique: false
+connectGlyph: "+"
+map: |
+  ###+###
+  #g...g#
+  #..=..#
+  #.....#
+  #######
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "+":
+    tile: door
+  "g":
+    tile: floor
+    monster: gutter_punk
+  "=":
+    tile: cover

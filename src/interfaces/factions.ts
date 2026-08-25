@@ -1,6 +1,6 @@
 import type { WorldState } from '../core/world.js';
 import type { EntityId, FactionId, FloorId } from '../core/types.js';
-import type { ActionIntent, GameEvent } from '../events/events.js';
+import type { ActionIntent, ActionDescriptor, GameEvent } from '../events/events.js';
 import type { FactionDefinition } from '../factions/standing.js';
 
 export type StandingDeltaContext = {
@@ -12,6 +12,9 @@ export type StandingDeltaContext = {
 
 /** Factions agent implements standing changes, boons, wrath. */
 export interface IFactionRules {
+  /** Whether intent is legal (invoke_boon). */
+  canPerform(world: WorldState, intent: ActionIntent): { ok: true } | { ok: false; reason: string };
+
   /** Apply behavior hooks after relevant actions. */
   onAction(world: WorldState, ctx: StandingDeltaContext): GameEvent[];
 
@@ -29,7 +32,18 @@ export interface IFactionRules {
     target?: import('../core/types.js').ActionTarget,
   ): GameEvent[];
 
+  /** Apply augment chip faction hooks (install/remove/use). Enforces A3 single patron. */
+  applyAugmentFactionHooks(
+    world: WorldState,
+    ctx: StandingDeltaContext,
+    hookKind: 'install' | 'use' | 'remove',
+  ): GameEvent[];
+
   getDefinition(factionId: FactionId): FactionDefinition | undefined;
+
+  /** Optional — boon invocation resolution */
+  describeAction?(world: WorldState, intent: ActionIntent): ActionDescriptor | null;
+  resolve?(world: WorldState, intent: ActionIntent): { events: GameEvent[]; autCostOverride?: number; heatOverride?: number };
 }
 
 export type HeatThreshold = {
@@ -54,7 +68,7 @@ export interface IHeatRules {
   /** Passive drift per aut elapsed on floor (may be 0). */
   passiveHeatPerAut(world: WorldState, floorId: FloorId): number;
 
-  /** Evaluate thresholds after heat change; may emit spawn requests (Ambiguity A4). */
+  /** Evaluate thresholds after heat change; emits HeatThresholdCrossed + spawn requests (A4). */
   checkThresholds(
     world: WorldState,
     floorId: FloorId,

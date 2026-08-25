@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "note": "Depth 1–3 Undercity catalog. Combat agent owns damage and status math — attacks are identity/range/tags only.",
+  "enemies": [
+    {
+      "id": "watcher_drone",
+      "name": "watcher drone",
+      "article": "a",
+      "flavor": "A municipal ceiling-eye on a rusted gimbal. The stun prod still works; the privacy ordinance does not.",
+      "archetypeId": "security_drone",
+      "glyph": "o",
+      "color": "chrome",
+      "stats": { "hp": 8, "might": 4, "finesse": 7, "tech": 6, "speed": 90 },
+      "threat": { "band": "low", "rank": 2 },
+      "ai": {
+        "behaviorId": "ai.security_drone",
+        "initialState": "patrol",
+        "perception": { "sight": 8, "hear": 6 },
+        "fleeHpPercent": 0,
+        "shoutRadius": 8,
+        "shoutCooldownAut": 80,
+        "flags": ["flying", "mindless", "shouts"]
+      },
+      "attacks": [
+        {
+          "id": "stun_prod",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["shock"],
+          "autCost": 10,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "municipal_watch",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [1, 2],
+        "branches": ["undercity"],
+        "weight": 40
+      },
+      "unique": false,
+      "lootTableId": "enemy.watcher_drone"
+    },
+    {
+      "id": "scrap_hound",
+      "name": "scrap hound",
+      "article": "a",
+      "flavor": "Junkyard dog with a rusted jaw-clamp and a stim-pump still leaking into the neck port. It has not been fed on purpose in weeks.",
+      "archetypeId": "cyber_dog",
+      "glyph": "h",
+      "color": "blood",
+      "stats": { "hp": 10, "might": 7, "finesse": 8, "tech": 2, "speed": 120 },
+      "threat": { "band": "low", "rank": 2 },
+      "ai": {
+        "behaviorId": "ai.cyber_dog",
+        "initialState": "patrol",
+        "perception": { "sight": 5, "hear": 8 },
+        "fleeHpPercent": 15,
+        "shoutRadius": 6,
+        "shoutCooldownAut": 60,
+        "flags": ["pack", "shouts"]
+      },
+      "attacks": [
+        {
+          "id": "jaw_clamp",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["kinetic", "bleed"],
+          "autCost": 8,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "unaffiliated",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [1, 2],
+        "branches": ["undercity"],
+        "weight": 30
+      },
+      "unique": false,
+      "lootTableId": "enemy.scrap_hound"
+    },
+    {
+      "id": "alley_stickman",
+      "name": "alley stickman",
+      "article": "an",
+      "flavor": "Gig-app 'security.' Shock baton, cracked visor, still wearing last week's hi-vis. The contract paid in scrip; the scrip bounced.",
+      "archetypeId": "corpo_merc",
+      "glyph": "g",
+      "color": "warning",
+      "stats": { "hp": 12, "might": 7, "finesse": 5, "tech": 3, "speed": 100 },
+      "threat": { "band": "low", "rank": 3 },
+      "ai": {
+        "behaviorId": "ai.corpo_merc",
+        "initialState": "patrol",
+        "perception": { "sight": 5, "hear": 5 },
+        "fleeHpPercent": 25,
+        "shoutRadius": 7,
+        "shoutCooldownAut": 70,
+        "flags": ["shouts"]
+      },
+      "attacks": [
+        {
+          "id": "shock_baton",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["shock", "kinetic"],
+          "autCost": 10,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "street_gig",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [1, 2],
+        "branches": ["undercity"],
+        "weight": 28
+      },
+      "unique": false,
+      "lootTableId": "enemy.alley_stickman"
+    },
+    {
+      "id": "jackrat",
+      "name": "jack-rat",
+      "article": "a",
+      "flavor": "Twitchy street decker in a thrift parka, cables taped to a cheap cranial jack. Sees you, screams a ping, and tries to be gone.",
+      "archetypeId": "netrunner",
+      "glyph": "n",
+      "color": "neon_cyan",
+      "stats": { "hp": 7, "might": 3, "finesse": 8, "tech": 8, "speed": 110 },
+      "threat": { "band": "low", "rank": 2 },
+      "ai": {
+        "behaviorId": "ai.netrunner",
+        "initialState": "patrol",
+        "perception": { "sight": 7, "hear": 6 },
+        "fleeHpPercent": 55,
+        "shoutRadius": 9,
+        "shoutCooldownAut": 50,
+        "flags": ["shouts"]
+      },
+      "attacks": [
+        {
+          "id": "holdout_flechette",
+          "kind": "ranged",
+          "range": 4,
+          "tags": ["kinetic"],
+          "autCost": 10,
+          "noiseLevel": "loud",
+          "preferredIn": ["aggro"]
+        },
+        {
+          "id": "panic_spike",
+          "kind": "hack",
+          "range": 3,
+          "tags": ["glitch"],
+          "autCost": 12,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "flee"]
+        }
+      ],
+      "factionId": "unaffiliated",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [1, 2],
+        "branches": ["undercity"],
+        "weight": 18
+      },
+      "unique": false,
+      "lootTableId": "enemy.jackrat"
+    },
+    {
+      "id": "patrol_drone",
+      "name": "patrol drone",
+      "article": "a",
+      "flavor": "Heavier municipal chassis. Floodlight, siren, and a stamped-steel stunner. It still broadcasts a precinct code that no longer exists.",
+      "archetypeId": "security_drone",
+      "glyph": "D",
+      "color": "neon_cyan",
+      "stats": { "hp": 16, "might": 7, "finesse": 8, "tech": 8, "speed": 100 },
+      "threat": { "band": "moderate", "rank": 4 },
+      "ai": {
+        "behaviorId": "ai.security_drone",
+        "initialState": "patrol",
+        "perception": { "sight": 9, "hear": 7 },
+        "fleeHpPercent": 0,
+        "shoutRadius": 10,
+        "shoutCooldownAut": 70,
+        "flags": ["flying", "mindless", "shouts"]
+      },
+      "attacks": [
+        {
+          "id": "heavy_stunner",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["shock"],
+          "autCost": 12,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "municipal_watch",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [2, 3],
+        "branches": ["undercity"],
+        "weight": 32
+      },
+      "unique": false,
+      "lootTableId": "enemy.patrol_drone"
+    },
+    {
+      "id": "corpo_contractor",
+      "name": "corpo contractor",
+      "article": "a",
+      "flavor": "Actual licensed muscle. Chrome-plated holster, visor HUD still running the client's logo. Paid enough to radio it in.",
+      "archetypeId": "corpo_merc",
+      "glyph": "M",
+      "color": "corpo_gold",
+      "stats": { "hp": 20, "might": 10, "finesse": 7, "tech": 4, "speed": 100 },
+      "threat": { "band": "moderate", "rank": 5 },
+      "ai": {
+        "behaviorId": "ai.corpo_merc",
+        "initialState": "patrol",
+        "perception": { "sight": 6, "hear": 5 },
+        "fleeHpPercent": 20,
+        "shoutRadius": 8,
+        "shoutCooldownAut": 60,
+        "flags": ["shouts"]
+      },
+      "attacks": [
+        {
+          "id": "service_pistol",
+          "kind": "ranged",
+          "range": 6,
+          "tags": ["kinetic"],
+          "autCost": 10,
+          "noiseLevel": "loud",
+          "preferredIn": ["aggro"]
+        },
+        {
+          "id": "combat_knife",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["kinetic"],
+          "autCost": 8,
+          "noiseLevel": "silent",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "corpo",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [2, 3],
+        "branches": ["undercity", "corpo_tower"],
+        "weight": 24
+      },
+      "unique": false,
+      "lootTableId": "enemy.corpo_contractor"
+    },
+    {
+      "id": "vat_escapee",
+      "name": "vat escapee",
+      "article": "a",
+      "flavor": "Clinic leftover. Sutures still dripping, barcode laser-burned off the wrist. It does not shout. It does not run. It just comes.",
+      "archetypeId": "black_clinic_experiment",
+      "glyph": "e",
+      "color": "static",
+      "stats": { "hp": 18, "might": 11, "finesse": 4, "tech": 5, "speed": 80 },
+      "threat": { "band": "moderate", "rank": 4 },
+      "ai": {
+        "behaviorId": "ai.clinic_experiment",
+        "initialState": "idle",
+        "perception": { "sight": 4, "hear": 3 },
+        "fleeHpPercent": 0,
+        "shoutRadius": 0,
+        "shoutCooldownAut": 0,
+        "flags": ["erratic"]
+      },
+      "attacks": [
+        {
+          "id": "bone_spur",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["kinetic", "bleed"],
+          "autCost": 12,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "black_clinic",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [2, 3],
+        "branches": ["undercity", "black_clinic"],
+        "weight": 16
+      },
+      "unique": false,
+      "lootTableId": "enemy.vat_escapee"
+    },
+    {
+      "id": "razor_hound",
+      "name": "razor hound",
+      "article": "a",
+      "flavor": "Mil-spec jaw, pack-hunter firmware. Someone sold the surplus to a chop-shop; the hound kept the mission.",
+      "archetypeId": "cyber_dog",
+      "glyph": "H",
+      "color": "neon_magenta",
+      "stats": { "hp": 22, "might": 11, "finesse": 10, "tech": 3, "speed": 140 },
+      "threat": { "band": "high", "rank": 6 },
+      "ai": {
+        "behaviorId": "ai.cyber_dog",
+        "initialState": "patrol",
+        "perception": { "sight": 6, "hear": 9 },
+        "fleeHpPercent": 10,
+        "shoutRadius": 7,
+        "shoutCooldownAut": 50,
+        "flags": ["pack", "shouts"]
+      },
+      "attacks": [
+        {
+          "id": "mono_jaw",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["kinetic", "bleed"],
+          "autCost": 8,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro", "cornered"]
+        }
+      ],
+      "factionId": "corpo",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [2, 3],
+        "branches": ["undercity", "corpo_tower"],
+        "weight": 20
+      },
+      "unique": false,
+      "lootTableId": "enemy.razor_hound"
+    },
+    {
+      "id": "signal_witch",
+      "name": "signal witch",
+      "article": "a",
+      "flavor": "Mid-tier decker who lives in other people's cameras. ICE-pink hair, stolen corporate cloak, a laugh like packet loss.",
+      "archetypeId": "netrunner",
+      "glyph": "N",
+      "color": "neon_magenta",
+      "stats": { "hp": 14, "might": 4, "finesse": 9, "tech": 12, "speed": 105 },
+      "threat": { "band": "moderate", "rank": 5 },
+      "ai": {
+        "behaviorId": "ai.netrunner",
+        "initialState": "patrol",
+        "perception": { "sight": 8, "hear": 7 },
+        "fleeHpPercent": 40,
+        "shoutRadius": 12,
+        "shoutCooldownAut": 45,
+        "flags": ["shouts", "sees_heat"]
+      },
+      "attacks": [
+        {
+          "id": "camera_jack",
+          "kind": "hack",
+          "range": 6,
+          "tags": ["glitch"],
+          "autCost": 12,
+          "noiseLevel": "quiet",
+          "preferredIn": ["aggro"]
+        },
+        {
+          "id": "holdout_flechette",
+          "kind": "ranged",
+          "range": 4,
+          "tags": ["kinetic"],
+          "autCost": 10,
+          "noiseLevel": "loud",
+          "preferredIn": ["flee", "cornered"]
+        }
+      ],
+      "factionId": "unaffiliated",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [3, 3],
+        "branches": ["undercity", "server_vaults"],
+        "weight": 14
+      },
+      "unique": false,
+      "lootTableId": "enemy.signal_witch"
+    },
+    {
+      "id": "killteam_captain",
+      "name": "killteam captain",
+      "article": "a",
+      "flavor": "Corporate rapid-response lead. Matte-black plate, squad channel still open on a dead frequency. The lockdown order went out before anyone checked who was still breathing down here.",
+      "archetypeId": "corpo_merc",
+      "glyph": "K",
+      "color": "corpo_gold",
+      "stats": { "hp": 30, "might": 12, "finesse": 8, "tech": 6, "speed": 105 },
+      "threat": { "band": "high", "rank": 7 },
+      "ai": {
+        "behaviorId": "ai.corpo_merc",
+        "initialState": "patrol",
+        "perception": { "sight": 7, "hear": 6 },
+        "fleeHpPercent": 18,
+        "shoutRadius": 10,
+        "shoutCooldownAut": 55,
+        "flags": ["shouts"]
+      },
+      "attacks": [
+        {
+          "id": "assault_carbine",
+          "kind": "ranged",
+          "range": 7,
+          "tags": ["kinetic"],
+          "autCost": 10,
+          "noiseLevel": "loud",
+          "preferredIn": ["aggro"]
+        },
+        {
+          "id": "tactical_blade",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["kinetic", "bleed"],
+          "autCost": 8,
+          "noiseLevel": "silent",
+          "preferredIn": ["aggro", "cornered"]
+        },
+        {
+          "id": "lockdown_ping",
+          "kind": "signal",
+          "range": 10,
+          "tags": ["noise", "backup"],
+          "autCost": 8,
+          "noiseLevel": "deafening",
+          "preferredIn": ["call_for_backup"]
+        }
+      ],
+      "factionId": "corpo",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [4, 6],
+        "branches": ["undercity", "corpo_tower"],
+        "weight": 18
+      },
+      "unique": false,
+      "lootTableId": "enemy.killteam_captain"
+    },
+    {
+      "id": "weld_9",
+      "name": "WELD-9",
+      "article": "the",
+      "flavor": "Stenciled WELD-9 on a scorched cowling. The precinct that owned it went bankrupt; the riot drone did not get the memo. It still answers a dead dispatch code.",
+      "archetypeId": "security_drone",
+      "glyph": "O",
+      "color": "warning",
+      "stats": { "hp": 38, "might": 13, "finesse": 10, "tech": 11, "speed": 115 },
+      "threat": { "band": "unique", "rank": 8 },
+      "ai": {
+        "behaviorId": "ai.unique_hunter",
+        "initialState": "patrol",
+        "perception": { "sight": 10, "hear": 8 },
+        "fleeHpPercent": 0,
+        "shoutRadius": 12,
+        "shoutCooldownAut": 40,
+        "flags": ["flying", "mindless", "shouts", "unique"]
+      },
+      "attacks": [
+        {
+          "id": "riot_welder",
+          "kind": "melee",
+          "range": 1,
+          "tags": ["shock", "kinetic"],
+          "autCost": 10,
+          "noiseLevel": "loud",
+          "preferredIn": ["aggro", "cornered"]
+        },
+        {
+          "id": "flood_siren",
+          "kind": "signal",
+          "range": 12,
+          "tags": ["noise", "backup"],
+          "autCost": 8,
+          "noiseLevel": "deafening",
+          "preferredIn": ["call_for_backup"]
+        }
+      ],
+      "factionId": "municipal_watch",
+      "hostility": "player",
+      "spawn": {
+        "nativeDepth": [3, 3],
+        "branches": ["undercity"],
+        "weight": 0,
+        "uniqueOnly": true
+      },
+      "unique": true,
+      "lootTableId": "enemy.weld_9"
+    }
+  ]
+}

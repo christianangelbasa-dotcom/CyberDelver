@@ -1,0 +1,31 @@
+id: ct_exec_office
+name: Exec Office
+minDepth: 1
+maxDepth: 6
+branches:
+  - corpo_tower
+tags:
+  - corpo_tower
+  - loot
+weight: 10
+unique: true
+connectGlyph: "+"
+map: |
+  #########
+  #.......#
+  #.$$.$..#
+  #...T...#
+  #.......#
+  ####+####
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "$":
+    tile: loot_cache
+    lootTable: exec_safe
+  "T":
+    tile: terminal
+  "+":
+    tile: door

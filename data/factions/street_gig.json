@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "street_gig",
+  "name": "Street Gig",
+  "abbrev": "GIG",
+  "patron": false,
+  "maxStanding": 0,
+  "boons": [],
+  "behaviorHooks": [],
+  "wrathConfig": {
+    "simmeringThreshold": 0,
+    "activeThreshold": 0,
+    "effects": []
+  }
+}

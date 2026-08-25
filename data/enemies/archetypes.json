@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "archetypes": [
+    {
+      "id": "security_drone",
+      "name": "Security Drone",
+      "defaultGlyph": "o",
+      "defaultColor": "chrome",
+      "defaultFlags": ["flying", "mindless", "shouts"],
+      "notes": "Hover cams and riot chassis. Patrol waypoints, siren for backup, never flee. Mindless — hacking stuns, does not frighten."
+    },
+    {
+      "id": "netrunner",
+      "name": "Netrunner",
+      "defaultGlyph": "n",
+      "defaultColor": "neon_cyan",
+      "defaultFlags": ["shouts"],
+      "notes": "Glass-cannon deckers. Prefer range (hack/fire), scream a ping, then bolt when HP drops. High tech, low might."
+    },
+    {
+      "id": "cyber_dog",
+      "name": "Cyber-Dog",
+      "defaultGlyph": "h",
+      "defaultColor": "blood",
+      "defaultFlags": ["pack", "shouts"],
+      "notes": "Jaw-clamps and pack howls. Fast. Join aggro when a packmate or ally shouts. Rarely flee."
+    },
+    {
+      "id": "corpo_merc",
+      "name": "Corpo Merc",
+      "defaultGlyph": "g",
+      "defaultColor": "warning",
+      "defaultFlags": ["shouts"],
+      "notes": "Licensed and gig-work muscle. Patrol, radio backup, fight in cover. Flee only when almost scrap."
+    },
+    {
+      "id": "black_clinic_experiment",
+      "name": "Black-Clinic Experiment",
+      "defaultGlyph": "e",
+      "defaultColor": "static",
+      "defaultFlags": ["erratic"],
+      "notes": "Vat leftovers. Idle/dormant until disturbed, then erratic melee. No shout, no flee. Unsettling, not organized."
+    }
+  ]
+}

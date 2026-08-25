@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberdelver.local/schemas/common.schema.json",
+  "title": "CYBERDELVER shared content primitives",
+  "$defs": {
+    "defId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable content id. Never rename after a save ships."
+    },
+    "rarity": {
+      "type": "string",
+      "enum": ["common", "uncommon", "rare", "very_rare", "artifact"]
+    },
+    "noiseLevel": {
+      "type": "string",
+      "enum": ["silent", "quiet", "loud", "deafening"]
+    },
+    "damageType": {
+      "type": "string",
+      "enum": ["pierce", "slash", "blunt", "electric", "plasma", "ice"]
+    },
+    "skillId": {
+      "type": "string",
+      "enum": ["melee", "gunplay", "hacking", "augment_handling", "stealth", "evasion"]
+    },
+    "statId": {
+      "type": "string",
+      "enum": ["might", "finesse", "tech", "maxHp", "speed"]
+    },
+    "colorToken": {
+      "type": "string",
+      "enum": ["default", "neon_cyan", "neon_magenta", "chrome", "blood", "static", "warning", "corpo_gold"]
+    },
+    "equipSlot": {
+      "type": "string",
+      "enum": ["primary", "secondary", "armor", "implant_aux", "utility_1", "utility_2"]
+    },
+    "diceRoll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dice", "sides", "bonus"],
+      "properties": {
+        "dice": { "type": "integer", "minimum": 0 },
+        "sides": { "type": "integer", "minimum": 1 },
+        "bonus": { "type": "integer" }
+      }
+    },
+    "spawnTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rarity", "depthMin", "depthMax", "weight"],
+      "properties": {
+        "rarity": { "$ref": "#/$defs/rarity" },
+        "depthMin": { "type": "integer", "minimum": 1 },
+        "depthMax": { "type": "integer", "minimum": 1 },
+        "weight": { "type": "integer", "minimum": 0 },
+        "branches": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "effectParams": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["number", "string", "boolean"]
+      }
+    },
+    "contentEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "needsCombatLogic"],
+      "properties": {
+        "id": { "type": "string" },
+        "needsCombatLogic": { "type": "boolean" },
+        "target": { "type": "string", "enum": ["self", "target", "aoe", "weapon"] },
+        "params": { "$ref": "#/$defs/effectParams" }
+      }
+    }
+  }
+}

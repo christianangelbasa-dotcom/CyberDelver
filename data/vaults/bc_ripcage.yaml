@@ -1,0 +1,37 @@
+id: bc_ripcage
+name: Ripper Cage
+minDepth: 1
+maxDepth: 4
+branches:
+  - black_clinic
+tags:
+  - black_clinic
+  - danger
+  - loot
+weight: 11
+unique: false
+connectGlyph: "+"
+map: |
+  #######
+  #=~=~=#
+  #.....#
+  #.g.$+#
+  #.....#
+  #######
+legend:
+  "#":
+    tile: wall
+  ".":
+    tile: floor
+  "=":
+    tile: gurney
+  "~":
+    tile: hazard_toxic
+  "g":
+    tile: floor
+    monster: failed_chrome
+  "$":
+    tile: loot_cache
+    lootTable: uncalibrated_augments
+  "+":
+    tile: door

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "max": 100,
+  "stackPenaltyPerExtraChip": 0.15,
+  "augmentHandlingReductionPerLevel": 0.02,
+  "augmentHandlingReductionCap": 0.4,
+  "defaultChassisMultiplier": 1,
+  "thresholds": [
+    {
+      "id": "stable",
+      "min": 0,
+      "flavor": "Firmware quiet. The chrome still answers to you.",
+      "effects": []
+    },
+    {
+      "id": "flicker",
+      "min": 25,
+      "flavor": "A tick in the HUD. Stats lie for a blink, then snap back.",
+      "effects": [
+        {
+          "id": "stat_flicker",
+          "needsCombatLogic": true,
+          "target": "self",
+          "params": { "intervalAut": 80, "magnitude": 1 }
+        }
+      ]
+    },
+    {
+      "id": "drain",
+      "min": 50,
+      "flavor": "The meat pays rent. Might, finesse, or tech bleeds off until you jack something out.",
+      "effects": [
+        {
+          "id": "stat_drain",
+          "needsCombatLogic": true,
+          "target": "self",
+          "params": { "amount": 1, "tickAut": 100 }
+        }
+      ]
+    },
+    {
+      "id": "glitch",
+      "min": 75,
+      "flavor": "Hands fire without you. Guns cook off. The world stutters.",
+      "effects": [
+        {
+          "id": "glitch_misfire",
+          "needsCombatLogic": true,
+          "target": "weapon",
+          "params": { "chance": 0.15 }
+        },
+        {
+          "id": "random_stun",
+          "needsCombatLogic": true,
+          "target": "self",
+          "params": { "chance": 0.08, "durationAut": 20 }
+        }
+      ]
+    },
+    {
+      "id": "critical",
+      "min": 90,
+      "flavor": "Something in you is no longer optional. Chips seize. The drain sticks.",
+      "effects": [
+        {
+          "id": "forced_glitch_uninstall",
+          "needsCombatLogic": true,
+          "target": "self",
+          "params": { "chancePer100Aut": 0.05 }
+        },
+        {
+          "id": "permanent_stat_drain",
+          "needsCombatLogic": true,
+          "target": "self",
+          "params": { "amount": 1 }
+        }
+      ]
+    }
+  ]
+}

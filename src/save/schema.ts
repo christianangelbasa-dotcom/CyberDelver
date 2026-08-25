@@ -39,6 +39,10 @@ export type SerializedClock = {
 
 export type SerializedEntity = {
   id: EntityId;
+  /**
+   * Opaque component payloads round-trip verbatim (no per-field save typing).
+   * `stats` includes `credits: number` on player — see StatsComponent (ARCHITECTURE §3.5.2).
+   */
   components: Partial<Record<ComponentKind, unknown>>;
 };
 

@@ -39,7 +39,10 @@ export type ColorToken =
   | 'blood'
   | 'static'
   | 'warning'
-  | 'corpo_gold';
+  | 'corpo_gold'
+  | 'sickly_green'
+  | 'dim'
+  | 'netrunner_blue';
 
 export type Coord = {
   x: number;
@@ -62,6 +65,9 @@ export type ItemDefId = DefId;
 export type AugmentDefId = DefId;
 export type BehaviorId = DefId;
 
+/** Player-facing monster danger — stored on MemoryComponent even off-screen. */
+export type ThreatBand = 'trivial' | 'low' | 'moderate' | 'high' | 'extreme' | 'unique';
+
 export type ActionKind =
   | 'move'
   | 'wait'
@@ -74,7 +80,9 @@ export type ActionKind =
   | 'drop'
   | 'install_augment'
   | 'remove_augment'
+  | 'invoke_augment'
   | 'hack'
+  | 'break_door'
   | 'jack_in'
   | 'jack_out'
   | 'invoke_boon'

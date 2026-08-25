@@ -79,22 +79,23 @@ Two counters serve different purposes:
 Player submits ActionIntent
         │
         ▼
-┌─ 1. Validate intent (map blocking, stun, etc.) ─────────────┐
-│  Interfaces: IMapQuery, ICombatQuery                         │
-└──────────────────────────┬──────────────────────────────────┘
+┌─ 1. Validate intent ─────────────────────────────────────────┐
+│  Route by ActionKind → owning resolver (§2.3.1)                │
+│  Stun / turn_actor gates checked by owner or pipeline first    │
+└──────────────────────────┬─────────────────────────────────────┘
                            ▼
 ┌─ 2. Resolve immediate effects ──────────────────────────────┐
-│  Interfaces: ICombatResolver, IItemResolver, IFactionRules  │
+│  Same owner as step 1 — only that resolver's resolve() runs  │
 │  Mutates: WorldState, Entity components                      │
 │  Emits: GameEvent[] (damage, pickup, identify, etc.)         │
-└──────────────────────────┬──────────────────────────────────┘
+└──────────────────────────┬─────────────────────────────────────┘
                            ▼
 ┌─ 3. Advance clock for player action ────────────────────────┐
 │  worldAut += action.autCost                                  │
 │  player.energy -= action.autCost * ENERGY_PER_AUT / speed   │
 │  playerTurnIndex++                                           │
 │  floorHeat += action.heatGenerated (via IHeatRules)          │
-└──────────────────────────┬──────────────────────────────────┘
+└──────────────────────────┬─────────────────────────────────────┘
                            ▼
 ┌─ 4. NPC energy tick loop ─────────────────────────────────────┐
 │  Repeat until player.energy >= cheapest available action:    │
@@ -102,17 +103,31 @@ Player submits ActionIntent
 │    - NPCs with energy >= next action cost act via IEnemyAI   │
 │    - Each NPC action advances worldAut & may generate Heat   │
 │  Safety cap: MAX_NPC_ACTIONS_PER_PLAYER_TURN (default 500)   │
-└──────────────────────────┬──────────────────────────────────┘
+└──────────────────────────┬─────────────────────────────────────┘
                            ▼
 ┌─ 5. Post-tick housekeeping ─────────────────────────────────┐
-│  - IHeatRules.checkThresholds(floorHeat) → spawn/events      │
+│  - IHeatRules.checkThresholds → HeatThresholdCrossed +       │
+│    HeatSpawnRequest → IHeatSpawnHandler (A4)                 │
 │  - Status effect ticks (DoT, stun countdown) at aut boundaries│
 │  - IFactionRules.onTurnEnd()                                 │
 │  - Restore player energy floor to 0 (carry overflow)         │
-└──────────────────────────┬──────────────────────────────────┘
+└──────────────────────────┬─────────────────────────────────────┘
                            ▼
                   Emit TurnComplete event → UI
 ```
+
+#### 2.3.1 ActionKind → validator / resolver routing
+
+| ActionKind | Owner | Validates via |
+|------------|-------|---------------|
+| `move`, `wait`, `autoexplore_step` | Map | `IMapQuery.canPerform` |
+| `attack`, `fire`, `hack`, `jack_in`, `jack_out`, `break_door` | Combat | `ICombatResolver.canPerform` |
+| `use_item`, `equip`, `unequip`, `pickup`, `drop`, `install_augment`, `remove_augment`, `invoke_augment` | Items | `IItemResolver.canPerform` |
+| `invoke_boon` | Factions | `IFactionRules` (via combat/items stub until dedicated hook) |
+
+**Rule:** Turn pipeline validates and resolves through **one owner** per intent. An intent is rejected only if its **owner** rejects — not when unrelated resolvers reject.
+
+Move validation: passability, bounds, occupancy, stun — Map agent via `IMapQuery.canPerform`.
 
 **Autoexplore / repeat:** UI sends a *sequence* of `ActionIntent`s; each intent runs the full pipeline. The engine does not batch-skip validation.
 
@@ -137,6 +152,29 @@ Heat does **not** consume aut by itself. It accrues as a side effect of actions 
 
 **Scheduling note:** Heat threshold checks run at step 5 of the pipeline, after NPC ticks for that player action.
 
+#### 2.4.1 Glossary — three "Heat / overheat" terms
+
+| Term | Subsystem | Meaning |
+|------|-----------|---------|
+| **floor Heat** | `IHeatRules`, `WorldState.heat`, HUD meter | Descend-pressure clock (DCSS hunger analog). Range `0..HEAT_MAX`. |
+| **weapon overheat** | weapon `ContentEffect` id `overheat` | Per-weapon cook-off / misfire track on the item instance. **Never** modifies floor Heat. |
+| **status overheat** | `StatusEffectsComponent`, combat DoT | Actor DoT effect id `overheat` (stacks × magnitude, thermal). **Never** modifies floor Heat. |
+
+Combat must not apply weapon overheat or status overheat to `floorHeat`. See [`docs/combat-consumption.md`](docs/combat-consumption.md).
+
+#### 2.4.2 Heat action lookup (`IHeatRules`)
+
+`IHeatRules.heatForAction` resolves from **`ActionKind` + optional `payload`**, not parallel string keys. Legacy `data/balance/heat.json` `actionHeat` keys map as:
+
+| Legacy key | Resolution |
+|------------|------------|
+| `attack_melee` | `ActionKind: attack` |
+| `fire_gun` | `ActionKind: fire` |
+| `hack_fail` | `ActionKind: hack` with failed outcome |
+| `break_door` | `ActionKind: break_door` |
+
+Weapon/hack defs may override via `weapon.heatGenerated` / `hack.heatGenerated` / `hack.heatOnFail`.
+
 ### 2.5 Simultaneous Effects & Priority
 
 When multiple entities act within one player turn, ordering is:
@@ -159,7 +197,7 @@ CYBERDELVER uses a **typed component map** (not a full archetype ECS). Entities 
 EntityId = string   // UUID v4, stable across save/load
 ```
 
-Every actor, projectile anchor, and interactable tile entity has an `EntityId`. Items **on the ground** are `ItemInstance` records in `FloorCell` unless dropped as an entity with `ItemComponent` (see §3.4).
+Every actor, projectile anchor, and interactable tile entity has an `EntityId`. Items **on the ground** are `ItemInstance` records in `FloorCell.items[]` (**A2 resolved** — not loot entities).
 
 ### 3.2 Core Components
 
@@ -201,7 +239,7 @@ Items exist as **`ItemInstance`** (runtime) separate from **`ItemDefinition`** (
 |-------|----------|----------|
 | Definition | `data/items/*.json` | base stats, slots, tags |
 | Instance | `WorldState.itemInstances` | defId, quantity, identification, mods, durability |
-| Ground placement | `FloorCell.items[]` OR item entity | see Ambiguity A4 |
+| Ground placement | `FloorCell.items[]` | `ItemInstanceId[]` on cell (A2) |
 | Inventory | `InventoryComponent.itemIds` | ordered list |
 
 **Identification:** `ItemInstance.identified: boolean | 'partial'` — full rules owned by items agent via `IItemResolver`.
@@ -210,9 +248,24 @@ Items exist as **`ItemInstance`** (runtime) separate from **`ItemDefinition`** (
 
 Augments are **`AugmentDefinition`** (content) + **`InstalledAugment`** (runtime).
 
-- Installed in `AugmentSlotsComponent.slots` keyed by `AugmentSlotKind` (`neural`, `combat`, `skeletal`, `dermal`, … — content-defined).
+- Installed in `AugmentSlotsComponent.slots` keyed by slot ref (`neural`, or `neural_0`, `neural_1` when capacity > 1 — **A8 resolved**, see §3.5.1).
 - Contribute to **`CyberCorruptionComponent`** (player) via `IAugmentRules` (items/augments agent).
 - May grant active abilities (cooldowns tracked on instance).
+
+#### 3.5.1 Augment slot keys (A8)
+
+`slotCapacity` per kind from chassis content (`data/augments/slots.json`). Install keys:
+
+| `slotCapacity[kind]` | Key in `slots` |
+|----------------------|----------------|
+| 1 | bare kind, e.g. `neural` |
+| n > 1 | `{kind}_{index}` zero-based, e.g. `neural_0`, `neural_1` |
+
+Save schema stores `slots` as flat string keys — no migration needed for v1.
+
+#### 3.5.2 Credits (resolved — Q3)
+
+Player **`StatsComponent.credits: number`** — spendable currency for shops/loot economy. Default 0 at run start; Balance/Items agents own sources and sinks. UI reads from player stats (see `docs/ui.md`). Not a separate inventory item in v1.
 
 ### 3.6 Faction Standing
 
@@ -253,6 +306,20 @@ WorldState
 
 Map topology, vault placement, and branch portals live in `FloorState`, produced by `IDungeonGenerator`.
 
+#### 4.1 Fog-of-war rendering (canonical)
+
+Authoritative fog glyphs come from **`data/floors/tiles.json` legend**, not hardcoded UI choices:
+
+| Fog state | Glyph | Color |
+|-----------|-------|-------|
+| `unexplored` | `legend.unexploredGlyph` (default: space) | `legend.unexploredColor` |
+| `seen` | tile `fogGlyph` (default: `,`) | `legend.seenColor` |
+| `visited` | tile `glyph` | tile `color` |
+
+UI (`src/ui/`) and gen debug renderer (`src/gen/renderer.ts`) **must match** this content-driven rule. Do not use `#` in `dim` for unexplored unless `tiles.json` legend is updated.
+
+Autoexplore frontier: passable, not visited, 4-adjacent to visited passable tile (`docs/generation.md`).
+
 ---
 
 ## 5. Subsystem Interfaces (Do Not Implement Here)
@@ -288,6 +355,10 @@ interface ActionIntent {
 ```
 
 Each `ActionKind` maps to an **`ActionDescriptor`** (aut cost, noise/heat, legal requirements). Descriptors come from content + actor state via resolver queries.
+
+**Augment actives:** prefer `ActionKind: invoke_augment` with `payload: { slotKey, abilityId }`. Fallback: `use_item` with `payload: { source: 'augment', slotKey, abilityId }`.
+
+**Routing table:** §2.3.1.
 
 ---
 
@@ -361,28 +432,43 @@ Loaded through `IContentLoader`. Validation schemas (JSON Schema or zod) are the
 - `TurnComplete`
 - `EntityMoved`, `EntityDamaged`, `EntityDied`
 - `ItemPickedUp`, `ItemIdentified`
+- `AugmentInstalled`, `AugmentRemoved`, `CorruptionChanged`
 - `StandingChanged`, `WrathTriggered`
 - `HeatThresholdCrossed`
 - `MessageLog` (flavor / feedback)
+- `ActionRejected`
 
 Events are **facts after resolution**, not commands.
 
+**Combat data contract:** [`docs/combat-consumption.md`](docs/combat-consumption.md) — supersedes `docs/combat.md` §2.
+
+**ID authority:** [`docs/id-registry.md`](docs/id-registry.md).
+
 ---
 
-## 10. Flagged Ambiguities (Need Product/Lead Decision)
+## 10. Ambiguities — resolved / deferred
 
-Do **not** guess. Track here until resolved.
+| ID | Status | Decision |
+|----|--------|----------|
+| **A1** | **DEFERRED** | v1 assumes **tactical overlay** hacking on current floor (LOS entity/tile). `NetrunnerComponent` tracks jack-in state only. **Separate netrunning deck map deferred** (Q4 — no v1 work). |
+| **A2** | **RESOLVED** | Ground loot = `FloorCell.items: ItemInstanceId[]`. No loot entities in v1. |
+| **A3** | **RESOLVED** | **Single active patron** (DCSS god analog). `FactionStandingState` tracks one patron `FactionStandingEntry` at a time; switching patron replaces the entry. NPC hostility factions (`municipal_watch`, etc.) use `FactionAffiliationComponent` only — no player standing. UI shows one patron line + wrath, not a multi-faction strip. |
+| **A4** | **RESOLVED** | `IHeatRules.checkThresholds` emits `HeatThresholdCrossed`; spawn placement via `HeatSpawnRequest` → `IHeatSpawnHandler` (Gen `HeatSpawnPlacer`). No direct entity spawn in heat rules. |
+| **A5** | **DEFERRED** | v1: **no corpse entities**. Death strips `turn_actor`/`ai`; loot drops to ground items (A2). |
+| **A6** | **RESOLVED** | **Train-on-use** (DCSS default). Successful combat/hack actions call skill training in owning resolver. |
+| **A7** | **RESOLVED** | Branch floors **persist** in `WorldState.floors`; `onBranchReentry` restores saved state or regenerates if absent (`docs/generation.md`). |
+| **A8** | **RESOLVED** | Indexed slot keys: `{kind}` when capacity 1, `{kind}_{n}` when capacity > 1. See §3.5.1. |
 
-| ID | Topic | Question |
-|----|-------|----------|
-| **A1** | Netrunning plane | Is hacking a separate "deck" map (DCSS-like Lair) or tactical overlay on main map? Affects `NetrunnerComponent` and turn pipeline. |
-| **A2** | Ground items | Represent ground loot as **`ItemInstance[]` on cell** (lighter) vs **loot entities** with `ItemComponent` (uniform ECS)? Architecture supports both; pick one for map gen. |
-| **A3** | Patron count | Single faction patron (DCSS 1 god) or multiple simultaneous standings? Schema currently allows multiple entries but UI/rules may assume one active patron. |
-| **A4** | Heat spawn ownership | Does `IHeatRules` spawn monsters directly or enqueue spawn requests for a `SpawnScheduler`? Interface stub uses callback/event pattern. |
-| **A5** | Corpse / dropped gear | Do defeated enemies leave corpses as entities? Affects save size and map blocking. |
-| **A6** | Skill training trigger | Train on use (DCSS) or on kill/XP pools? Affects `SkillsComponent` fields. |
-| **A7** | Branch persistence | When leaving a branch, is floor state preserved or regenerated on return? Affects `FloorState` save subset. |
-| **A8** | Chassis augment slot counts | Per-chassis slot layout — needs content spec before `AugmentSlotsComponent` validation is final. |
+### Product decisions (Command Center — 2026-08-25)
+
+| # | Decision |
+|---|----------|
+| Q1 | **Single active patron** — one patron standing at a time; UI patron strip not multi-faction. |
+| Q2 | **Add `killteam_captain`** to `data/enemies/catalog.json`; use for `floor_lockdown_alarm` heat spawn. |
+| Q3 | **`StatsComponent.credits: number`** on player — UI displays numeric credits (not `¤ ---`). |
+| Q4 | **Defer separate netrunning deck map** — v1 stays tactical overlay (A1 unchanged). |
+
+**Follow-up (builder agents):** Enemies Agent adds `killteam_captain`; Architect adds `credits` to `StatsComponent` type; Factions Agent implements single-patron rules; UI Agent simplifies HUD faction row per A3.
 
 ---
 
@@ -417,4 +503,23 @@ Do **not** guess. Track here until resolved.
 
 ---
 
-*Last updated: architect agent initial pass.*
+## 13. Cross-agent contract index
+
+| Topic | Authoritative doc / type |
+|-------|-------------------------|
+| Combat reads items/augments | [`docs/combat-consumption.md`](docs/combat-consumption.md) |
+| Monster & faction IDs | [`docs/id-registry.md`](docs/id-registry.md) |
+| Item/augment shapes | `src/items/item.ts`, `src/items/augment.ts`, `src/items/effects.ts` |
+| Corruption thresholds | `data/augments/corruption.json` + `src/items/corruption.ts` |
+| Cover → EV | `IMapQuery.coverAt` + mapping in combat-consumption §9 |
+| Heat spawn flow | A4: `IHeatRules` → `IHeatSpawnHandler` |
+| Fog glyphs | `data/floors/tiles.json` legend + §4.1 |
+| Turn validation routing | §2.3.1 |
+| Gen spawn tables (wrong ids) | id-registry §1.2 — Gen agent retargets |
+| Enemies heat packs | `data/enemies/spawn-tables.json` `heatPacks` |
+| UI ColorTokens | `src/core/types.ts` + `src/gen/tiles.ts` |
+| Stale combat item shape | `docs/combat.md` §2 — **deprecated**; use combat-consumption |
+
+---
+
+*Last updated: architect contract harmonization pass.*
